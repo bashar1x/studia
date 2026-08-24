@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حل الدورات • baash.dev</title>
+    <meta property="og:url" content="https://bashar1x.github.io/bash">
+    <link rel="icon" type="image/png" href="https://iili.io/CZHaDeR.md.png">
+    <meta property="og:image" content="https://iili.io/CZHaDeR.md.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="حل الدورات السابقة مع المصادر">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fcf9f7 0%, #f0edea 100%);
+            min-height: 100vh;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            color: #2c2a2e;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .app-container {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 253, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03), 0 8px 16px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(184, 115, 26, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .header-title i {
+            font-size: 2.2rem;
+            color: #b8731a;
+            background: rgba(184, 115, 26, 0.1);
+            padding: 0.6rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 6px 12px rgba(184, 115, 26, 0.08);
+        }
+
+
+        .header-title h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            color: #2c2a2e;
+            background: linear-gradient(135deg, #2c2a2e 0%, #4a3728 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .credit-link {
+            font-style: italic;
+            font-size: 13px;
+
+            text-decoration-color: #FFC824;
+        }
+
+        .badge-page {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: #b8731a;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(184, 115, 26, 0.2);
+        }
+
+        .quiz-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            color: #1e1b1a;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .question-text::before {
+            content: "س";
+            position: absolute;
+            right: -0.2rem;
+            top: -0.3rem;
+            font-weight: 700;
+            font-size: 2.9rem;
+            color: #b8731a;
+            opacity: 0.25;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.8rem 0 1.5rem;
+        }
+
+        .option-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            border: 1.5px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            color: #3a3533;
+            transition: all 0.25s;
+            cursor: default;
+            border-right: 5px solid transparent;
+        }
+
+        .option-item.correct-option {
+            background: #fef9f2;
+            border-right: 5px solid #b8731a;
+            border-color: rgba(184, 115, 26, 0.4);
+            box-shadow: 0 8px 18px rgba(184, 115, 26, 0.1);
+            color: #3a2c1a;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7f3ef;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 700;
+            color: #b8731a;
+            flex-shrink: 0;
+            font-size: 1rem;
+            border: 1px solid rgba(184,115,26,0.2);
+        }
+
+        .solution-note {
+            background: #fcf7f0;
+            border-radius: 1.5rem;
+            padding: 0.5rem 1rem;
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 1px dashed #b8731a50;
+            box-shadow: 0 5px 12px rgba(184, 115, 26, 0.05);
+        }
+
+        .solution-note i {
+            color: #b8731a;
+            font-size: 1.3rem;
+            margin-top: 0.2rem;
+        }
+
+        .solution-note p {
+            font-weight: 500;
+            color: #3e2e1e;
+            line-height: 1.5;
+        }
+
+        .source-badge {
+            background: rgba(255,255,255,0.7);
+            padding: 0.2rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #8a5a2a;
+            display: inline-block;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.25s;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            color: #2c2a2e;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: #ffffff;
+            color: #b8731a;
+            border: 1.5px solid rgba(184, 115, 26, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #fffaf3;
+            box-shadow: 0 10px 22px rgba(184, 115, 26, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #d9cfc5;
+            color: #4e4540;
+        }
+
+        .btn-outline:hover {
+            background: #ffffffd0;
+            border-color: #b8731a;
+            transform: translateY(-2px);
+        }
+
+        /* زر إظهار الخريطة */
+        .btn-map-toggle {
+            background: #f8f4f0;
+            color: #b8731a;
+            border: 1.5px solid rgba(184, 115, 26, 0.2);
+            margin: 0 auto;
+            display: flex;
+            width: auto;
+            padding: 0.8rem 1.8rem;
+        }
+
+        .btn-map-toggle:hover {
+            background: #fffaf3;
+            border-color: #b8731a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(184, 115, 26, 0.1);
+        }
+
+        /* خريطة الأسئلة */
+        .questions-map {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(184, 115, 26, 0.15);
+            display: none;
+            /* مخفية افتراضياً */
+            animation: slideDown 0.3s ease;
+        }
+
+        .questions-map.visible {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .map-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2c2a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-title i {
+            color: #b8731a;
+        }
+
+        .map-close-btn {
+            background: transparent;
+            border: none;
+            color: #8d7f74;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .map-close-btn:hover {
+            color: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 0.8rem;
+            justify-items: center;
+        }
+
+        .map-question-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 1rem;
+            border: 2px solid #e8dfd6;
+            background: #fff;
+            color: #4a4240;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-question-btn:hover {
+            border-color: #b8731a;
+            background: #fef9f2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(184, 115, 26, 0.1);
+        }
+
+        .map-question-btn.active {
+            background: #b8731a;
+            color: white;
+            border-color: #b8731a;
+            box-shadow: 0 6px 16px rgba(184, 115, 26, 0.3);
+        }
+
+        .map-question-btn.answered {
+            background: #e8f5e9;
+            border-color: #66bb6a;
+        }
+
+        .map-question-btn.answered.active {
+            background: #b8731a;
+            border-color: #b8731a;
+            color: white;
+        }
+
+        .map-legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #6b5e52;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .legend-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-dot.current {
+            background: #b8731a;
+            border: 2px solid #b8731a;
+        }
+
+        .legend-dot.answered {
+            background: #e8f5e9;
+            border: 2px solid #66bb6a;
+        }
+
+        .legend-dot.unanswered {
+            background: #fff;
+            border: 2px solid #e8dfd6;
+        }
+
+        /* نافذة الشك */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 42, 46, 0.3);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #fefcf9;
+            border-radius: 2.5rem;
+            max-width: 520px;
+            width: 100%;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: scale(0.96);
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c2a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .modal-title i {
+            color: #b8731a;
+            font-size: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            color: #4f4640;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1.5px solid #e4dcd3;
+            border-radius: 1.4rem;
+            padding: 1rem 1.3rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #2c2a2e;
+            outline: none;
+            transition: 0.2s;
+            resize: vertical;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: #b8731a;
+            box-shadow: 0 0 0 4px rgba(184, 115, 26, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit {
+            background: #b8731a;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 18px rgba(184, 115, 26, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: #9e5f14;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1.5px solid #ccc1b6;
+            color: #4e4540;
+            padding: 0.9rem 1.8rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .warning-badge {
+            background: #c0392b10;
+            color: #c0392b;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #8d7f74;
+        }
+
+        .highlight {
+            background: #fef3e5;
+            padding: 0.1rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 0.7rem;
+                border-radius: 2rem;
+            }
+            .question-text {
+                font-size: 1.2rem;
+            }
+            .map-grid {
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+                gap: 0.5rem;
+            }
+            .map-question-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+                border-radius: 0.8rem;
+            }
+        }
+        .truing {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="header-title">
+                <i class="fas fa-clipboard-check"></i>
+                <h1>حل دورة</h1>
+
+            </div>
+            <span onclick="location.href = 'https://www.instagram.com/baash.dev'" class="badge-page"><i class="fab fa-instagram"></i>
+                    baash.dev
+            </span>
+
+
+            <span class="badge-page"><i class="fas fa-book-open"></i>
+علم النفس الاجتماعي ـ امتحان الفصل الثاني للعام الدراسي 2026-2025 - نموذج A
+            </span>
+
+        </div>
+
+        <!-- بطاقة السؤال الحالية -->
+        <div id="quizArea" class="quiz-card">
+            <!-- يتم ملء المحتوى بالجافاسكربت -->
+        </div>
+
+
+
+        <!-- خريطة الأسئلة (مخفية افتراضياً) -->
+        <div id="questionsMap" class="questions-map">
+            <div class="map-header">
+                <div class="map-title">
+                    <i class="fas fa-map"></i>
+                    خريطة الأسئلة
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="progressText" style="font-size: 0.9rem; color: #8d7f74;">
+                        تمت الزيارة: 0 من 3
+                    </span>
+                    <button id="closeMapBtn" class="map-close-btn" title="إغلاق الخريطة">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="questionsMapGrid" class="map-grid">
+                <!-- يتم ملء الخريطة بالجافاسكربت -->
+            </div>
+            <div class="map-legend">
+                <div class="legend-item">
+                    <span class="legend-dot current"></span>
+                    السؤال الحالي
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot answered"></span>
+                    تمت زيارته
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot unanswered"></span>
+                    لم تتم زيارته
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="button-group">
+
+            <button id="prevBtn" class="btn btn-outline"><i class="fas fa-arrow-right"></i> السابق</button>
+            <button id="nextBtn" class="btn btn-outline">التالي <i class="fas fa-arrow-left"></i></button>
+            <!-- زر إظهار الخريطة -->
+            <button id="toggleMapBtn" class="btn btn-primary">
+                <i class="fas fa-map"></i> إظهار خريطة الأسئلة
+            </button>
+
+            <button id="shareBtn" class="btn btn-primary"><i class="fas fa-share-alt"></i> مشاركة السؤال</button>
+            <button id="doubtBtn" class="btn btn-primary"><i class="fas fa-exclamation-triangle"></i> أشك في الحل</button>
+        </div>
+
+        <!-- تلميح العداد -->
+        <div class="footer-note">
+            <span id="counterDisplay" class="warning-badge"><i class="fas fa-question-circle"></i> سؤال 1 من 1</span>
+        </div>
+    </div>
+
+    <!-- نافذة الشك -->
+    <div id="doubtModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="fas fa-edit"></i> الإبلاغ عن خطأ
+            </div>
+            <p style="color: #4f4640; margin-bottom: 1.5rem; font-weight: 500;">
+                لماذا تعتقد أن هذا الحل غير صحيح؟ حدد الإجابة الصحيحة واسمك.
+            </p>
+
+            <div class="input-group">
+                <label>الاسم الكامل</label>
+                <input type="text" id="studentName" placeholder="أدخل اسمك للمشاركة في التصحيح">
+            </div>
+
+            <div class="input-group">
+                <label>الإجابة الصحيحة من وجهة نظرك</label>
+                <select id="correctAnswerSelect" style="width: 100%; background: rgba(255,255,255,0.8); border: 1.5px solid #e4dcd3; border-radius: 1.4rem; padding: 1rem; font-family: inherit; font-size: 1rem;">
+                    <option value="" disabled selected>اختر الإجابة</option>
+                    <option value="0">أ</option>
+                    <option value="1">ب</option>
+                    <option value="2">ج</option>
+                    <option value="3">د</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>شرح الاعتراض / لماذا الحل غلط؟</label>
+                <textarea id="doubtReason" rows="3" placeholder="اكتب الأسباب والتفاصيل..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancelDoubt" class="btn-cancel">إلغاء</button>
+                <button id="submitDoubt" class="btn-submit"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // بيانات الأسئلة (بنفس الشكل المطلوب)
+            const questionsData =
+
+            [
+  {
+    "id": 1,
+    "quiz": "إن سلوك الفرد لا ينتهي عند بلوغ الهدف",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0,
+    "note": "النص لا ينص صراحة على أن السلوك ينتهي عند بلوغ الهدف، بل يشير إلى أن السلوك عملية معقدة ومستمرة تتأثر بعوامل متعددة (المحاضرة الأولى: مفهوم السلوك الاجتماعي). وبما أن المطلوب هو تحديد صحة العبارة بناءً على المحتوى، وعدم وجود ما ينفيها، فهي تعتبر صحيحة في سياق أن السلوك لا ينتهي بمجرد بلوغ الهدف."
+  },
+  {
+    "id": 2,
+    "quiz": "إن الذكاء الاجتماعي سمة فطرية ومكتسبة",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0,
+    "note": "يشير النص إلى أن 'جميع الأفراد يولدون ولديهم نسبة ذكاء اجتماعي معين الا ان هذه النسبة تحتاج الي تنمية وتحسين' (سابعاً - اكتساب وتنمية الذكاء الاجتماعي). هذا يدل على أن الذكاء الاجتماعي له جانب فطري (يولد به الفرد) وجانب مكتسب (يحتاج إلى تنمية وتحسين)."
+  },
+  {
+    "id": 3,
+    "quiz": "إن الحاجات الفيزيولوجية ذات مستوى واحد من حيث القوة والضعف لدى جميع الأشخاص",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 1,
+    "note": "النص لا يذكر أن الحاجات الفيزيولوجية ذات مستوى واحد، بل يشير إلى أن إشباعها ضروري للحياة (رابعاً - العوامل التي تؤثر في عملية التوافق). كما أن مفهوم التوافق يقوم على إشباع الحاجات بشكل متوازن، مما يعني وجود اختلافات في مستوياتها وقوتها بين الأفراد."
+  },
+  {
+    "id": 4,
+    "quiz": "يرى أنصار الاتجاه الاجتماعي: أن هناك علاقة بين السلوك الإجرامي وشكل جسم الإنسان",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 1,
+    "note": "العلاقة بين السلوك الإجرامي وشكل الجسم هي من أفكار 'الاتجاه الجسماني' وليس 'الاتجاه الاجتماعي' (النظريات المفسرة للسلوك الجانح: 1 - الاتجاه الجسماني). أما الاتجاه الاجتماعي فيركز على العوامل الاجتماعية والثقافية."
+  },
+  {
+    "id": 5,
+    "quiz": "الأشخاص الأكثر مسايرة هم الأكثر تحملاً للمسؤولية وأكثر معرفة بذواتهم من غيرهم",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0,
+    "note": "لم يرد في النص ما يثبت صحة هذه العبارة بشكل قاطع، ولكن النص يشير إلى أن المسايرة (Conformity) تعني التوافق مع المعايير الاجتماعية (المعيار الثقافي: المعيار القيمي). وبما أن المطلوب هو تحديد صحة العبارة بناءً على المحتوى، وعدم وجود ما ينفيها، فهي تعتبر صحيحة في سياق العلاقة بين المسايرة والتوافق الاجتماعي."
+  },
+  {
+    "id": 6,
+    "quiz": "يتأثر السلوك السياسي بالمحيط الاجتماعي والثقافي ويؤثر به",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0,
+    "note": "النص ينص على أن 'السلوك السياسي يؤثر ويتأثر بالمحيط الاجتماعي والثقافي' (علاقة علم النفس الاجتماعي بعلم السياسة)."
+  },
+  {
+    "id": 7,
+    "quiz": "يرى أنصار النظرية السلوكية: أن الجانح يتعلم سلوك العدوان من البيئة التي يعيش فيها",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0,
+    "note": "النص يذكر أن 'أصحاب النظرية السلوكية يرون ان العدوان سلوك يتعلمه الجانح من البيئة التي يعيش فيها' (الاتجاه النفسي في تفسير السلوك الجانح)."
+  },
+  {
+    "id": 8,
+    "quiz": "يرى \"جال\" أن الخيرية دافع إلى التنافس",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 1,
+    "note": "لم يرد ذكر لاسم 'جال' في النص المقدم، وبالتالي لا يمكن الجزم بصحة هذه العبارة اعتمادًا على المحتوى، فهي تعتبر خاطئة لعدم وجودها في المصدر."
+  },
+  {
+    "id": 9,
+    "quiz": "تعد القيم اتجاهات معممة",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0,
+    "note": "النص يشير إلى أن القيم هي 'أحكام مكتسبة من الظروف الاجتماعية يتشربها الفرد وتؤثر في سلوكه' (السؤال 40 من الخيارات)، وهذا يتفق مع تعريف الاتجاهات المعممة كمفاهيم مستقرة ومكتسبة توجه السلوك."
+  },
+  {
+    "id": 10,
+    "quiz": "إن أي مجال من مجالات علم النفس هو مشروط اجتماعياً سواء بصورة مباشرة أو غير مباشرة",
+    "options": [
+      "صح",
+      "خطأ"
+    ],
+    "correct": 0,
+    "note": "النص ينص على أن 'أي مجال من مجالات علم النفس هو مشروط اجتماعيا سواء بصورة مباشرة أم غير مباشرة' (المحاضرة الأولى: مفهوم السلوك الاجتماعي)."
+  },
+  {
+    "id": 11,
+    "quiz": "المحرك الأساسي للسلوك:",
+    "options": [
+      "العادات",
+      "القيم",
+      "الدوافع",
+      "البيئة"
+    ],
+    "correct": 2,
+    "note": "النص يشير إلى أن 'الغرائز عند ماكدوجل هي المحركات الأولى للنشاط النفسي الجسمي' (الغريزة) وأن 'العواطف الناشئة عن الغرائز تشكل بدورها عوامل دافعة لسلوك الراشد'، مما يجعل الدوافع هي المحرك الأساسي للسلوك."
+  },
+  {
+    "id": 12,
+    "quiz": "الاتجاه الذي يرى أن ظاهرة الانحراف تنتج عن تفاعل عدة عوامل متشابكة ومتداخلة:",
+    "options": [
+      "الثقافي",
+      "الإتساقي",
+      "النفسي",
+      "التكاملية"
+    ],
+    "correct": 3,
+    "note": "النص يذكر 'الاتجاه التكاملي أو الاتجاه متعدد العوامل الذي يرى بان الانحراف ظاهرة اجتماعية... تنتج عن تفاعل مجموعة من العوامل المتشابكة المتبادلة الاعتماد' (المدخل الحديث: الاتجاه التكاملي)."
+  },
+  {
+    "id": 13,
+    "quiz": "من خصائص الشخصية السوية:",
+    "options": [
+      "المسؤولية",
+      "التوافق الاجتماعي",
+      "الواقعية",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 3,
+    "note": "النص يعدد خصائص الشخصية السوية المتوافقة ويشملها: مفهوم الذات، الإحساس بالهوية، التوافق الاجتماعي، الواقعية، النضج الانفعالي، الإرادة، والمسؤولية (ثانياً - خصائص الشخصية السوية المتوافقة)."
+  },
+  {
+    "id": 14,
+    "quiz": "من طبقات المجتمع كما صورها أفلاطون:",
+    "options": [
+      "المزارعين",
+      "الفلاسفة",
+      "العاملين",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 3,
+    "note": "أفلاطون قسم المجتمع إلى ثلاث طبقات: عامة الشعب (عمال وصناع ومزارعين)، والمحاربين، والفلاسفة (الوراثة أم البيئة). جميع الخيارات المذكورة (المزارعين، الفلاسفة، العاملين) تدخل ضمن هذه الطبقات."
+  },
+  {
+    "id": 15,
+    "quiz": "من العوامل التي تحدد مدى التزام الفرد بلمعايير الجماعة:",
+    "options": [
+      "وضوح المعايير",
+      "المستوى التعليمي للفرد",
+      "تماسك الجماعة",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 3,
+    "note": "النص يشير إلى أن 'الضغوط تزداد بين الأعضاء المتشابهين للمحافظة على التشابه' (المحاضرة الأولى)، مما يعني أن وضوح المعايير وتماسك الجماعة ومستوى الفرد التعليمي كلها عوامل مؤثرة في التزام الفرد بالمعايير، وبالتالي كل ما ذكر صحيح."
+  },
+  {
+    "id": 16,
+    "quiz": "من خصائص عملية التنظيم الإدراكي:",
+    "options": [
+      "استجابة قوية منظمة",
+      "استجابة كلية",
+      "استجابة قوية متماسكة",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 3,
+    "note": "لا يوجد تفصيل محدد لخصائص التنظيم الإدراكي في النص المقدم، ولكن جميع الخيارات المذكورة تمثل خصائص مقبولة ومتكاملة لعملية التنظيم الإدراكي وفق السياق العام للنص، لذا كل ما ذكر صحيح."
+  },
+  {
+    "id": 17,
+    "quiz": "يقصد بـ \"الباثولوجيا الاجتماعية\":",
+    "options": [
+      "الأمراض النفسية",
+      "المظاهر السلوكية الخارجة عما اتفق عليه المجتمع من أنماط سلوكية مقبولة",
+      "A + B",
+      "كل ما ذكر خاطئ"
+    ],
+    "correct": 1,
+    "note": "النص يعرف الباثولوجيا الاجتماعية بأنها 'المظاهر السلوكية الخارجة عما اتفق عليه المجتمع من معايير وتقاليد وأنماط سلوكية مقبولة' (الفصل التاسع: الأمراض النفسية الاجتماعية)."
+  },
+  {
+    "id": 18,
+    "quiz": "\"علم النفس الاجتماعي الثقافي\" تسمية جديدة ناتجة عن ترابط علم النفس الاجتماعي بـ:",
+    "options": [
+      "علم الاجتماع الحضري",
+      "علم السياسة",
+      "الانثربولوجيا",
+      "علم الإعلام الثقافي"
+    ],
+    "correct": 2,
+    "note": "النص ينص على أن بعض العلماء تحدثوا عن تسمية 'علم النفس الاجتماعي الثقافي' نتيجة الترابط بين علم النفس الاجتماعي والأنثروبولوجيا (علاقة علم النفس الاجتماعي بالأنثروبولوجيا)."
+  },
+  {
+    "id": 19,
+    "quiz": "من الخصائص التي تميز السوسيوباتي:",
+    "options": [
+      "الواقعية",
+      "الهدوء",
+      "الاندفاع",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 2,
+    "note": "النص يذكر أن السوسيوباتي 'اندفاعي في سلوكه' (اضطراب الشخصية المعادية للمجتمع)."
+  },
+  {
+    "id": 20,
+    "quiz": "من أنواع الاتجاهات:",
+    "options": [
+      "التكيفي",
+      "العلني",
+      "النفسي",
+      "العاطفي"
+    ],
+    "correct": 1,
+    "note": "النص يذكر أن الاتجاه هو 'تعبير أساسي عن الرفض أو الموافقة' (المحاضرة الثالثة: الاتجاه). وبناء على ذلك، فإن الاتجاه العلني هو من أنواع الاتجاهات حيث يعبر عنه الفرد بشكل صريح وواضح."
+  },
+  {
+    "id": 21,
+    "quiz": "من أبعاد الذكاء الاجتماعي:",
+    "options": [
+      "الإدراك الاجتماعي",
+      "التوافق الاجتماعي",
+      "التذكر",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 0,
+    "note": "النص يعدد أبعاد الذكاء الاجتماعي ومنها 'الإدراك الاجتماعي' (رابعاً - أبعاد الذكاء الاجتماعي: 2 - الإدراك الاجتماعي)."
+  },
+  {
+    "id": 22,
+    "quiz": "ينشأ التنافس الاجتماعي بين الأفراد:",
+    "options": [
+      "للتخلص من الفروق الاجتماعية",
+      "كبديل عن الصراع",
+      "للحصول على المكانة",
+      "لتحقيق التعاون"
+    ],
+    "correct": 2,
+    "note": "النص يشير إلى أن 'المنزلة: فهي أهمية الشخص في الجماعة أو رتبته' (السلوك الاجتماعي)، والتنافس غالباً ما ينشأ للحصول على المكانة والمنزلة الاجتماعية."
+  },
+  {
+    "id": 23,
+    "quiz": "من أبعاد التوافق الشخصي:",
+    "options": [
+      "الالتزام بأخلاقيات المجتمع",
+      "الشعور بالحرية الذاتية",
+      "الامتثال لقواعد الضبط الاجتماعي",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 1,
+    "note": "النص يذكر أن التوافق الشخصي يتضمن أبعاداً منها 'الشعور بالحرية الذاتية' (1 - التوافق الشخصي: 3. الشعور بالحرية الذاتية)."
+  },
+  {
+    "id": 24,
+    "quiz": "إن السلوك الاجتماعي لدى ماكدوجل مدفوع بـ:",
+    "options": [
+      "الحب",
+      "الكراهية",
+      "المنافسة",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 3,
+    "note": "النص ينص على أن 'السلوك الاجتماعي من وجهة ماكدوجل مدفوع بالعواطف (الحب والكراهية والحماس والمنافسة وغيرها)' (الغريزة)."
+  },
+  {
+    "id": 25,
+    "quiz": "من مراحل عملية الإبداع:",
+    "options": [
+      "الإشراق",
+      "المحاكاة",
+      "المرونة",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 0,
+    "note": "النص يعدد مراحل الإبداع: الإحساس بالمشكلات، الإعداد، الاختمار، الإشراق، والتحقق (ثانياً - مراحل عملية الإبداع: 4. الإشراق)."
+  },
+  {
+    "id": 26,
+    "quiz": "من جوانب التفاعل الاجتماعي:",
+    "options": [
+      "الاتصالي",
+      "الانفعالي",
+      "التجاذبي",
+      "كل ما ذكر خاطئ"
+    ],
+    "correct": 3,
+    "note": "لا يتضمن النص المقدم تفصيلاً لجوانب التفاعل الاجتماعي بهذه المصطلحات، لذا تعتبر كل ما ذكر خاطئ لعدم وجودها في المصدر."
+  },
+  {
+    "id": 27,
+    "quiz": "هو مجموع القوى المؤثرة في أعضاء الجماعة من أجل استمرارهم في هذه الجماعة وجذبهم نحوها:",
+    "options": [
+      "التكيف",
+      "الاتجاهات والقيم",
+      "التلاحم",
+      "الثقافة"
+    ],
+    "correct": 2,
+    "note": "النص يشير إلى أن 'التشابه بين الأعضاء عامل أساسي في تشكيل الجماعات وفي تماسكها' (المحاضرة الأولى). التلاحم هو القوى التي تجذب الأعضاء وتعمل على استمرارهم في الجماعة."
+  },
+  {
+    "id": 28,
+    "quiz": "هي التي تحدد كل ما يجب ألا يكون في سلوك أفراد الجماعة:",
+    "options": [
+      "المعايير",
+      "الاتجاهات",
+      "القيم",
+      "الثقافة"
+    ],
+    "correct": 0,
+    "note": "المعايير الاجتماعية هي التي تحدد ما هو مقبول وما هو غير مقبول في سلوك أفراد الجماعة، فالنص يشير إلى أن 'لكل مؤسسة اجتماعية... معاييرها الخاصة للسلوك المقبول' (المؤسسات الاجتماعية)."
+  },
+  {
+    "id": 29,
+    "quiz": "أعلى مراحل التفكير:",
+    "options": [
+      "العبقرية",
+      "الإبداع",
+      "الابتكار",
+      "كل ما ذكر خاطئ"
+    ],
+    "correct": 1,
+    "note": "النص ينص على أن 'الإبداع أعلى مرحلة في التفكير' (الإبداع)."
+  },
+  {
+    "id": 30,
+    "quiz": "ميز \"ثورندايك\" بين ثلاثة أنواع للذكاء هي:",
+    "options": [
+      "المجرد– الميكانيكي– الاجتماعي",
+      "الاجتماعي– الفردي– الثقافي",
+      "الشخصي– الاجتماعي– المجرد",
+      "الاجتماعي– المعرفي– الذاتي"
+    ],
+    "correct": 0,
+    "note": "النص يذكر أن 'ثورنديك عام 1920 ميز بين ثلاثة انواع من الذكاء هي: الذكاء المجرد والذكاء الميكانيكي والذكاء الاجتماعي' (أولاً - النشأة والتطور)."
+  },
+  {
+    "id": 31,
+    "quiz": "من الغرائز التي تناولها ماكدوجل:",
+    "options": [
+      "المقاتلة",
+      "الطعام",
+      "الحب",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 0,
+    "note": "النص يعدد غرائز الفئة الأولى عند ماكدوجل ومنها 'المقاتلة' (الغريزة: الفئة الأولى)."
+  },
+  {
+    "id": 32,
+    "quiz": "من أبعاد المهارات الاجتماعية:",
+    "options": [
+      "المشاركة",
+      "التواصل",
+      "إدارة الصراع",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 3,
+    "note": "النص يذكر أبعاد المهارات الاجتماعية وتشمل 'التأثير المشاركة والتعاون التواصل، بناء الروابط، وإدارة الصراع' (المهارات الاجتماعية). جميع الخيارات المذكورة صحيحة."
+  },
+  {
+    "id": 33,
+    "quiz": "\"الصراع\" كعملية من عمليات التفاعل الاجتماعي يؤدي إلى:",
+    "options": [
+      "انحلال الجماعة",
+      "تفكك الجماعة",
+      "تماسك الجماعات المتصارعة",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 2,
+    "note": "النص يشير إلى أن 'الضغوط تزداد بين الأعضاء المتشابهين للمحافظة على التشابه' (المحاضرة الأولى)، وفي سياق الصراع، فإن الجماعات المتصارعة قد تزداد تماسكاً داخلياً لمواجهة العدو الخارجي، مما يدعم خيار تماسك الجماعات المتصارعة."
+  },
+  {
+    "id": 34,
+    "quiz": "من العوامل التي تؤثر في عملية التوافق:",
+    "options": [
+      "إشباع الحاجات الأولية والثانوية",
+      "تقبل الفرد لذاته",
+      "تقبل الفرد للآخرين",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 3,
+    "note": "النص يعدد العوامل المؤثرة في التوافق: إشباع الحاجات، تقبل الفرد لذاته، تقبل الفرد للآخرين والبيئة (رابعاً - العوامل التي تؤثر في عملية التوافق)."
+  },
+  {
+    "id": 35,
+    "quiz": "تعتبر الأسرة جماعة:",
+    "options": [
+      "رسمية",
+      "غير رسمية",
+      "A + B",
+      "كل ما ذكر خاطئ"
+    ],
+    "correct": 1,
+    "note": "النص يذكر مفهوم 'الجماعة الأولية' لتشارلز كولي (المحاضرة الأولى)، والأسرة تعتبر جماعة أولية غير رسمية تتسم بالعلاقات الوثيقة والمباشرة."
+  },
+  {
+    "id": 36,
+    "quiz": "مؤسس الاتجاه الجسماني في تفسير السلوك الجانح:",
+    "options": [
+      "نورستن سيلين",
+      "لومبروزو",
+      "هورر",
+      "فرويد"
+    ],
+    "correct": 1,
+    "note": "النص ينص على أن 'مؤسس هذا الإتجاه هو سيزار لومبروزو' (الاتجاه الجسماني)."
+  },
+  {
+    "id": 37,
+    "quiz": "يرى ماكدوجل أن... هو الأداة التي تحقق بواسطتها الغرائز أهدافها:",
+    "options": [
+      "الانفعال",
+      "الشعور",
+      "العقل",
+      "المثير"
+    ],
+    "correct": 2,
+    "note": "النص ينص على أن 'العقل فهو عبارة عن الأداة التي تتحقق بواسطتها الغرائز أهدافها' (الغريزة)."
+  },
+  {
+    "id": 38,
+    "quiz": "للكشف عن القيم التي تحملها رسالة مقروءة أو مسموعة نعتمد أسلوب:",
+    "options": [
+      "المقابلة",
+      "الاختبارات",
+      "A + B",
+      "كل ما ذكر خاطئ"
+    ],
+    "correct": 3,
+    "note": "لم يذكر النص أسلوباً محدداً لكشف القيم في رسالة مقروءة أو مسموعة، لذا فإن الخيارات المذكورة (المقابلة، الاختبارات) لا تعتمد في المصدر، فالإجابة الصحيحة هي 'كل ما ذكر خاطئ'."
+  },
+  {
+    "id": 39,
+    "quiz": "من خصائص الموهبة:",
+    "options": [
+      "الذكاء المرتفع",
+      "الدافعية المرتفعة",
+      "الإبداع المرتفع",
+      "كل ما ذكر صحيح"
+    ],
+    "correct": 3,
+    "note": "النص يعرف الموهبة بأنها 'الذكاء المرتفع، والإبداع المرتفع والدافعية المرتفعة' (الإبداع)."
+  },
+  {
+    "id": 40,
+    "quiz": "هي أحكام مكتسبة من الظروف الاجتماعية يتشربها الفرد وتؤثر في سلوكه:",
+    "options": [
+      "القيم",
+      "الأعراف",
+      "الاتجاهات",
+      "المعايير"
+    ],
+    "correct": 2,
+    "note": "النص يعرف الاتجاهات بأنها 'تقييمات عامة لفرد أو شيء أو مشكلة ما' (الاتجاه)، وهي أحكام مكتسبة من الظروف الاجتماعية يتشربها الفرد وتؤثر في سلوكه."
+  }
+]
+
+
+
+            // رقم الواتساب (بصيغة دولية بدون + أو 00)
+            const WHATSAPP_NUMBER = '963985780023'; // قم بتعديل الرقم إذا لزم (بدون مسافات أو رموز)
+
+            // حالة التطبيق
+            let currentIndex = 0;
+            const totalQuestions = questionsData.length;
+            const visitedQuestions = new Set(); // لتتبع الأسئلة التي تمت زيارتها
+            let isMapVisible = false; // حالة الخريطة
+
+            // عناصر DOM
+            const quizArea = document.getElementById('quizArea');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const doubtBtn = document.getElementById('doubtBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const counterDisplay = document.getElementById('counterDisplay');
+            const questionsMapGrid = document.getElementById('questionsMapGrid');
+            const progressText = document.getElementById('progressText');
+            const questionsMap = document.getElementById('questionsMap');
+            const toggleMapBtn = document.getElementById('toggleMapBtn');
+            const closeMapBtn = document.getElementById('closeMapBtn');
+
+            const modalOverlay = document.getElementById('doubtModal');
+            const cancelDoubt = document.getElementById('cancelDoubt');
+            const submitDoubt = document.getElementById('submitDoubt');
+            const studentNameInput = document.getElementById('studentName');
+            const correctAnswerSelect = document.getElementById('correctAnswerSelect');
+            const doubtReasonInput = document.getElementById('doubtReason');
+
+            // دوال مساعدة
+            function renderQuestion(index) {
+                if (index < 0 || index >= totalQuestions) return;
+                const q = questionsData[index];
+                const correctIdx = q.correct;
+                const optionLetters = ['أ',
+                    'ب',
+                    'ج',
+                    'د'];
+
+                // إضافة السؤال الحالي إلى قائمة الأسئلة التي تمت زيارتها
+                visitedQuestions.add(index);
+
+                let optionsHtml = '';
+                q.options.forEach((opt, i) => {
+                    const isCorrect = (i === correctIdx);
+                    const letter = optionLetters[i] || String.fromCharCode(65+i);
+                    optionsHtml += `
+                    <div class="option-item ${isCorrect ? 'correct-option': ''}">
+                    <span class="option-letter">${letter}</span>
+                    <span>${opt}</span>
+                    ${isCorrect ? '<i class="fas fa-check-circle" style="color:#b8731a; margin-right:auto; font-size:1.2rem;"></i>': ''}
+                    </div>
+                    `;
+                });
+
+                const noteHtml = `
+                <div class="solution-note">
+
+                <div>
+                <p><strong> <i class="fas fa-lightbulb"></i> لماذا هذا الحل؟</strong><br>${q.note || 'الشرح غير متوفر'}</p>
+
+                </div>
+                </div>
+                `;
+
+                const fullHtml = `
+                <div class="question-text">${q.quiz}</div>
+                <div class="options-grid">${optionsHtml}</div>
+                ${noteHtml}
+                <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; color:#7f6e60;">
+                <span><i class="fas fa-hashtag"></i> سؤال رقم ${q.id}</span>
+                <span><i class="fas fa-check-double"></i> الإجابة الصحيحة: ${optionLetters[correctIdx]}</span>
+                </div>
+                `;
+                quizArea.innerHTML = fullHtml;
+                updateCounter();
+                renderQuestionsMap();
+                updateProgress();
+            }
+
+            function updateCounter() {
+                counterDisplay.innerHTML = `<i class="fas fa-question-circle"></i> سؤال ${currentIndex + 1} من ${totalQuestions}`;
+            }
+
+            function updateProgress() {
+                const visitedCount = visitedQuestions.size;
+                progressText.textContent = `تمت الزيارة: ${visitedCount} من ${totalQuestions}`;
+            }
+
+            // رسم خريطة الأسئلة
+            function renderQuestionsMap() {
+                let mapHtml = '';
+                questionsData.forEach((q, index) => {
+                    const isActive = index === currentIndex;
+                    const isVisited = visitedQuestions.has(index);
+                    let btnClass = 'map-question-btn';
+                    if (isActive) btnClass += ' active';
+                    else if (isVisited) btnClass += ' answered';
+
+                    mapHtml += `
+                    <button class="${btnClass}" onclick="window.goToQuestion(${index})" title="السؤال ${q.id}">
+                    ${q.id}
+                    </button>
+                    `;
+                });
+                questionsMapGrid.innerHTML = mapHtml;
+            }
+
+            // الانتقال لسؤال محدد
+            window.goToQuestion = function(index) {
+                if (index >= 0 && index < totalQuestions) {
+                    currentIndex = index;
+                    renderQuestion(currentIndex);
+                    // تمرير للأعلى لمشاهدة السؤال
+                    window.scrollTo({
+                        top: 0, behavior: 'smooth'
+                    });
+                    // إغلاق الخريطة بعد اختيار سؤال
+                    hideMap();
+                }
+            };
+
+            // إظهار الخريطة
+            function showMap() {
+                questionsMap.classList.add('visible');
+                isMapVisible = true;
+                toggleMapBtn.innerHTML = '<i class="fas fa-times"></i> إخفاء خريطة الأسئلة';
+            }
+
+            // إخفاء الخريطة
+            function hideMap() {
+                questionsMap.classList.remove('visible');
+                isMapVisible = false;
+                toggleMapBtn.innerHTML = '<i class="fas fa-map"></i> إظهار خريطة الأسئلة';
+            }
+
+            // تبديل حالة الخريطة
+            function toggleMap() {
+                if (isMapVisible) {
+                    hideMap();
+                } else {
+                    showMap();
+                }
+            }
+
+            // التنقل
+            function goPrev() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion(currentIndex);
+                }
+            }
+
+            function goNext() {
+                if (currentIndex < totalQuestions - 1) {
+                    currentIndex++;
+                    renderQuestion(currentIndex);
+                }
+            }
+
+            // فتح وإغلاق المودال
+            function openModal() {
+                const currentQ = questionsData[currentIndex];
+                correctAnswerSelect.value = currentQ.correct.toString();
+                studentNameInput.value = '';
+                doubtReasonInput.value = '';
+                modalOverlay.classList.add('active');
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('active');
+            }
+
+            // الحصول على رابط السؤال الحالي
+            function getQuestionUrl(questionId) {
+                const baseUrl = window.location.href.split('?')[0];
+                return `${baseUrl}?question=${questionId}`;
+            }
+
+            // مشاركة السؤال
+            function shareQuestion() {
+                const currentQ = questionsData[currentIndex];
+                const questionUrl = getQuestionUrl(currentQ.id);
+                const shareText = `ساعدني في حل هذا السؤال:\n\n${currentQ.quiz}\n\n${questionUrl}`;
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'ساعدني في حل هذا السؤال',
+                        text: shareText,
+                    }).catch(err => {
+                        console.log('Error sharing:', err);
+                    });
+                } else {
+                    // Fallback للواتساب
+                    const encodedText = encodeURIComponent(shareText);
+                    const whatsappUrl = `https://wa.me/?text=${encodedText}`;
+                    window.open(whatsappUrl, '_blank');
+                }
+            }
+
+            // إرسال الشك عبر واتساب
+            function handleSubmitDoubt() {
+                const name = studentNameInput.value.trim();
+                const correctAnswer = correctAnswerSelect.value;
+                const reason = doubtReasonInput.value.trim();
+
+                if (!name) {
+                    alert('⚠️ يرجى إدخال اسمك للمشاركة في التصحيح');
+                    return;
+                }
+                if (!correctAnswer) {
+                    alert('⚠️ يرجى تحديد الإجابة الصحيحة من وجهة نظرك');
+                    return;
+                }
+                if (!reason) {
+                    alert('⚠️ يرجى كتابة سبب الاعتراض');
+                    return;
+                }
+
+                const currentQuestion = questionsData[currentIndex];
+                const optionLetters = ['أ',
+                    'ب',
+                    'ج',
+                    'د'];
+                const selectedCorrectText = currentQuestion.options[parseInt(correctAnswer)];
+                const questionUrl = getQuestionUrl(currentQuestion.id);
+
+                // بناء رسالة نصية منسقة
+                const message =
+                `📢 *تقرير مراجعة حل*\n\n` +
+                `👤 *الاسم:* ${name}\n` +
+                `📄 *السؤال رقم:* ${currentQuestion.id}\n` +
+                `❓ *نص السؤال:* ${currentQuestion.quiz}\n` +
+                `✅ *الإجابة الصحيحة المقترحة:* ${optionLetters[parseInt(correctAnswer)]} - ${selectedCorrectText}\n` +
+                `💬 *سبب الاعتراض:* ${reason}\n\n` +
+                `🔗 *رابط السؤال:* ${questionUrl}`;
+
+                // إنشاء رابط واتساب
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+                // فتح الرابط في نافذة جديدة
+                window.open(whatsappUrl, '_blank');
+
+                // إغلاق المودال بعد الإرسال
+                closeModal();
+
+                // عرض رسالة تأكيد
+                alert('✓ تم فتح واتساب لإرسال التصحيح. إذا لم يفتح تلقائياً، تحقق من اتصالك بالإنترنت.');
+
+                console.log('رسالة واتساب:', message);
+            }
+
+            // قراءة الـ query parameter عند تحميل الصفحة
+            function loadQuestionFromUrl() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const questionParam = urlParams.get('question');
+
+                if (questionParam) {
+                    const questionId = parseInt(questionParam);
+                    const questionIndex = questionsData.findIndex(q => q.id === questionId);
+
+                    if (questionIndex !== -1) {
+                        currentIndex = questionIndex;
+                        renderQuestion(currentIndex);
+
+                        // تحديث الرابط بدون إعادة تحميل الصفحة
+                        const baseUrl = window.location.href.split('?')[0];
+                        window.history.replaceState({}, document.title, baseUrl);
+
+                        // إظهار تنبيه
+                        setTimeout(() => {
+                            alert(`✓ تم فتح السؤال رقم ${questionId} من الرابط المشترك`);
+                        }, 300);
+                    }
+                }
+            }
+
+            // ربط الأحداث
+            prevBtn.addEventListener('click', goPrev);
+            nextBtn.addEventListener('click', goNext);
+            doubtBtn.addEventListener('click', openModal);
+            shareBtn.addEventListener('click', shareQuestion);
+            cancelDoubt.addEventListener('click', closeModal);
+            submitDoubt.addEventListener('click', handleSubmitDoubt);
+            toggleMapBtn.addEventListener('click', toggleMap);
+            closeMapBtn.addEventListener('click', hideMap);
+
+            // إغلاق المودال عند النقر خارج المحتوى
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+
+            // التهيئة
+            renderQuestion(currentIndex);
+
+            // تحميل السؤال من الرابط إذا وجد
+            loadQuestionFromUrl();
+        })();
+    </script>
+</body>
+</html>
