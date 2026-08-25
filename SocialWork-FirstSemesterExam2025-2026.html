@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حل الدورات • baash.dev</title>
+    <meta property="og:url" content="https://bashar1x.github.io/bash">
+    <link rel="icon" type="image/png" href="https://iili.io/CZHaDeR.md.png">
+    <meta property="og:image" content="https://iili.io/CZHaDeR.md.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="حل الدورات السابقة مع المصادر">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fcf9f7 0%, #f0edea 100%);
+            min-height: 100vh;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            color: #2c2a2e;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .app-container {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 253, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03), 0 8px 16px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(184, 115, 26, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .header-title i {
+            font-size: 2.2rem;
+            color: #b8731a;
+            background: rgba(184, 115, 26, 0.1);
+            padding: 0.6rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 6px 12px rgba(184, 115, 26, 0.08);
+        }
+
+
+        .header-title h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            color: #2c2a2e;
+            background: linear-gradient(135deg, #2c2a2e 0%, #4a3728 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .credit-link {
+            font-style: italic;
+            font-size: 13px;
+
+            text-decoration-color: #FFC824;
+        }
+
+        .badge-page {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: #b8731a;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(184, 115, 26, 0.2);
+        }
+
+        .quiz-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            color: #1e1b1a;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .question-text::before {
+            content: "س";
+            position: absolute;
+            right: -0.2rem;
+            top: -0.3rem;
+            font-weight: 700;
+            font-size: 2.9rem;
+            color: #b8731a;
+            opacity: 0.25;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.8rem 0 1.5rem;
+        }
+
+        .option-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            border: 1.5px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            color: #3a3533;
+            transition: all 0.25s;
+            cursor: default;
+            border-right: 5px solid transparent;
+        }
+
+        .option-item.correct-option {
+            background: #fef9f2;
+            border-right: 5px solid #b8731a;
+            border-color: rgba(184, 115, 26, 0.4);
+            box-shadow: 0 8px 18px rgba(184, 115, 26, 0.1);
+            color: #3a2c1a;
+        }
+
+        .option-letter {
+            /*display: inline-flex;*/
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #f7f3ef;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 700;
+            color: #b8731a;
+            flex-shrink: 0;
+            font-size: 1rem;
+            border: 1px solid rgba(184,115,26,0.2);
+        }
+
+        .solution-note {
+            background: #fcf7f0;
+            border-radius: 1.5rem;
+            padding: 0.5rem 1rem;
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 1px dashed #b8731a50;
+            box-shadow: 0 5px 12px rgba(184, 115, 26, 0.05);
+        }
+
+        .solution-note i {
+            color: #b8731a;
+            font-size: 1.3rem;
+            margin-top: 0.2rem;
+        }
+
+        .solution-note p {
+            font-weight: 500;
+            color: #3e2e1e;
+            line-height: 1.5;
+        }
+
+        .source-badge {
+            background: rgba(255,255,255,0.7);
+            padding: 0.2rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #8a5a2a;
+            display: inline-block;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.25s;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            color: #2c2a2e;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: #ffffff;
+            color: #b8731a;
+            border: 1.5px solid rgba(184, 115, 26, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #fffaf3;
+            box-shadow: 0 10px 22px rgba(184, 115, 26, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #d9cfc5;
+            color: #4e4540;
+        }
+
+        .btn-outline:hover {
+            background: #ffffffd0;
+            border-color: #b8731a;
+            transform: translateY(-2px);
+        }
+
+        /* زر إظهار الخريطة */
+        .btn-map-toggle {
+            background: #f8f4f0;
+            color: #b8731a;
+            border: 1.5px solid rgba(184, 115, 26, 0.2);
+            margin: 0 auto;
+            display: flex;
+            width: auto;
+            padding: 0.8rem 1.8rem;
+        }
+
+        .btn-map-toggle:hover {
+            background: #fffaf3;
+            border-color: #b8731a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(184, 115, 26, 0.1);
+        }
+
+        /* خريطة الأسئلة */
+        .questions-map {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(184, 115, 26, 0.15);
+            display: none;
+            /* مخفية افتراضياً */
+            animation: slideDown 0.3s ease;
+        }
+
+        .questions-map.visible {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .map-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2c2a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-title i {
+            color: #b8731a;
+        }
+
+        .map-close-btn {
+            background: transparent;
+            border: none;
+            color: #8d7f74;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .map-close-btn:hover {
+            color: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 0.8rem;
+            justify-items: center;
+        }
+
+        .map-question-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 1rem;
+            border: 2px solid #e8dfd6;
+            background: #fff;
+            color: #4a4240;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-question-btn:hover {
+            border-color: #b8731a;
+            background: #fef9f2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(184, 115, 26, 0.1);
+        }
+
+        .map-question-btn.active {
+            background: #b8731a;
+            color: white;
+            border-color: #b8731a;
+            box-shadow: 0 6px 16px rgba(184, 115, 26, 0.3);
+        }
+
+        .map-question-btn.answered {
+            background: #e8f5e9;
+            border-color: #66bb6a;
+        }
+
+        .map-question-btn.answered.active {
+            background: #b8731a;
+            border-color: #b8731a;
+            color: white;
+        }
+
+        .map-legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #6b5e52;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .legend-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-dot.current {
+            background: #b8731a;
+            border: 2px solid #b8731a;
+        }
+
+        .legend-dot.answered {
+            background: #e8f5e9;
+            border: 2px solid #66bb6a;
+        }
+
+        .legend-dot.unanswered {
+            background: #fff;
+            border: 2px solid #e8dfd6;
+        }
+
+        /* نافذة الشك */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 42, 46, 0.3);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #fefcf9;
+            border-radius: 2.5rem;
+            max-width: 520px;
+            width: 100%;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: scale(0.96);
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c2a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .modal-title i {
+            color: #b8731a;
+            font-size: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            color: #4f4640;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1.5px solid #e4dcd3;
+            border-radius: 1.4rem;
+            padding: 1rem 1.3rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #2c2a2e;
+            outline: none;
+            transition: 0.2s;
+            resize: vertical;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: #b8731a;
+            box-shadow: 0 0 0 4px rgba(184, 115, 26, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit {
+            background: #b8731a;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 18px rgba(184, 115, 26, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: #9e5f14;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1.5px solid #ccc1b6;
+            color: #4e4540;
+            padding: 0.9rem 1.8rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .warning-badge {
+            background: #c0392b10;
+            color: #c0392b;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #8d7f74;
+        }
+
+        .highlight {
+            background: #fef3e5;
+            padding: 0.1rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 0.7rem;
+                border-radius: 2rem;
+            }
+            .question-text {
+                font-size: 1.2rem;
+            }
+            .map-grid {
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+                gap: 0.5rem;
+            }
+            .map-question-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+                border-radius: 0.8rem;
+            }
+        }
+        .truing {
+            font-size: 0.8rem;
+        }
+
+
+        .instagram-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1.2rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1.2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #4a3728;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* نبض خفيف جداً */
+        @keyframes instaSoftPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .instagram-badge i.fa-instagram {
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: instaSoftPulse 2.5s infinite ease-in-out, instaSoftGlow 2.5s infinite ease-in-out;
+            position: relative;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        /* عند التحويم - تكبير بسيط */
+        .instagram-badge:hover i.fa-instagram {
+            animation: none;
+            transform: scale(1.15);
+            transition: transform 0.3s ease;
+        }
+
+        /* شريط علوي متحرك */
+        .instagram-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #b8731a, #FFC824, transparent);
+            transition: right 0.5s ease;
+        }
+
+        .instagram-badge:hover::after {
+            right: 100%;
+        }
+
+        .instagram-badge:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(184, 115, 26, 0.5);
+            color: #2c1a0e;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 25px rgba(184, 115, 26, 0.15);
+        }
+
+        .instagram-badge:active {
+            transform: scale(0.98);
+            transition: all 0.1s ease;
+        }
+
+        .badge-text {
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: -0.2px;
+        }
+
+        .badge-arrow {
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            font-size: 0.7rem;
+            color: #b8731a;
+        }
+
+        .instagram-badge:hover .badge-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* تحسين للشاشات اللمسية */
+        @media (hover: none) {
+            .instagram-badge:hover {
+                transform: translateY(0);
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .badge-arrow {
+                display: none;
+            }
+
+            .instagram-badge i.fa-instagram {
+                animation: instaSoftPulse 3s infinite ease-in-out;
+            }
+        }
+
+        /* التركيز على لوحة المفاتيح */
+        .instagram-badge:focus-visible {
+            outline: 2px solid #b8731a;
+            outline-offset: 2px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="header-title">
+                <i class="fas fa-clipboard-check"></i>
+                <h1>حل دورة</h1>
+
+            </div>
+            <span onclick="location.href = 'https://www.instagram.com/baash.dev'" class="badge-page instagram-badge" role="link" tabindex="0" aria-label="زيارة حساب baash.dev على إنستغرام" title="تابعنا على إنستغرام">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+                <span class="badge-text">baash.dev</span>
+                <span class="badge-arrow"><i class="fas fa-arrow-left"></i></span>
+            </span>
+
+
+            <span class="badge-page"><i class="fas fa-book-open"></i>
+الخدمة الاجتماعية - امتحان الفصل الاول للعام الدراسي 2026-2025
+            </span>
+
+        </div>
+
+        <!-- بطاقة السؤال الحالية -->
+        <div id="quizArea" class="quiz-card">
+            <!-- يتم ملء المحتوى بالجافاسكربت -->
+        </div>
+
+
+
+        <!-- خريطة الأسئلة (مخفية افتراضياً) -->
+        <div id="questionsMap" class="questions-map">
+            <div class="map-header">
+                <div class="map-title">
+                    <i class="fas fa-map"></i>
+                    خريطة الأسئلة
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="progressText" style="font-size: 0.9rem; color: #8d7f74;">
+                        تمت الزيارة: 0 من 3
+                    </span>
+                    <button id="closeMapBtn" class="map-close-btn" title="إغلاق الخريطة">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="questionsMapGrid" class="map-grid">
+                <!-- يتم ملء الخريطة بالجافاسكربت -->
+            </div>
+            <div class="map-legend">
+                <div class="legend-item">
+                    <span class="legend-dot current"></span>
+                    السؤال الحالي
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot answered"></span>
+                    تمت زيارته
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot unanswered"></span>
+                    لم تتم زيارته
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="button-group">
+
+            <button id="prevBtn" class="btn btn-outline"><i class="fas fa-arrow-right"></i> السابق</button>
+            <button id="nextBtn" class="btn btn-outline">التالي <i class="fas fa-arrow-left"></i></button>
+            <!-- زر إظهار الخريطة -->
+            <button id="toggleMapBtn" class="btn btn-primary">
+                <i class="fas fa-map"></i> إظهار خريطة الأسئلة
+            </button>
+
+            <button id="shareBtn" class="btn btn-primary"><i class="fas fa-share-alt"></i> مشاركة السؤال</button>
+            <button id="doubtBtn" class="btn btn-primary"><i class="fas fa-exclamation-triangle"></i> أشك في الحل</button>
+        </div>
+
+        <!-- تلميح العداد -->
+        <div class="footer-note">
+            <span id="counterDisplay" class="warning-badge"><i class="fas fa-question-circle"></i> سؤال 1 من 1</span>
+        </div>
+    </div>
+
+    <!-- نافذة الشك -->
+    <div id="doubtModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="fas fa-edit"></i> الإبلاغ عن خطأ
+            </div>
+            <p style="color: #4f4640; margin-bottom: 1.5rem; font-weight: 500;">
+                لماذا تعتقد أن هذا الحل غير صحيح؟ حدد الإجابة الصحيحة واسمك.
+            </p>
+
+            <div class="input-group">
+                <label>الاسم الكامل</label>
+                <input type="text" id="studentName" placeholder="أدخل اسمك للمشاركة في التصحيح">
+            </div>
+
+            <div class="input-group">
+                <label>الإجابة الصحيحة من وجهة نظرك</label>
+                <select id="correctAnswerSelect" style="width: 100%; background: rgba(255,255,255,0.8); border: 1.5px solid #e4dcd3; border-radius: 1.4rem; padding: 1rem; font-family: inherit; font-size: 1rem;">
+                    <option value="" disabled selected>اختر الإجابة</option>
+                    <option value="0">أ</option>
+                    <option value="1">ب</option>
+                    <option value="2">ج</option>
+                    <option value="3">د</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>شرح الاعتراض / لماذا الحل غلط؟</label>
+                <textarea id="doubtReason" rows="3" placeholder="اكتب الأسباب والتفاصيل..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancelDoubt" class="btn-cancel">إلغاء</button>
+                <button id="submitDoubt" class="btn-submit"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // بيانات الأسئلة (بنفس الشكل المطلوب)
+            const questionsData =
+
+
+[
+  {
+    "id": 1,
+    "quiz": "1. تعريف &quot;ماري ريتشموند&quot; والتحدث عن (التشخيص) في خدمة الفرد",
+    "options": [
+      "<p><b>تعريف ماري ريتشموند (Mary Richmond):</b><br>عرّفت ماري ريتشموند خدمة الفرد في كتابها &quot;التشخيص الاجتماعي&quot; (Social Diagnosis) الصادر عام 1917م على أنها:<br><i>«مجموعة من العمليات التي تطوّر الشخصية، عن طريق تعديلات أُحدثت قصدياً في العلاقات الفردية المتبادلة بين الإنسان وبيئته الاجتماعية».</i></p><p><b>التشخيص في طريقة خدمة الفرد:</b></p><ul><li><b>مفهومه:</b> التشخيص هو العملية العقليّة الفنيّة التي يهدف من خلالها المختص الاجتماعي إلى تفسير المشكلة وتحديد أسبابها (سواء كانت ذاتية في العميل أو بيئية في محيطه)، وذلك للوصول إلى العوامل الحقيقية التي أدّت إلى اضطراب أداء العميل لوظيفته الاجتماعية.</li><li><b>أركانه وأبعاده:</b><ul><li>ينظر التشخيص إلى المشكلة باعتبارها نتاج تفاعل دينامي بين العميل وبيئته.</li><li>يقوم التشخيص على تحديد &quot;مناطق الخلل&quot; في المكونات الأربعة لشخصية العميل (جسمية، نفسية، عقلية، اجتماعية) وكذلك في الأنساق البيئية المحيطة به (الأسرة، الأصدقاء، العمل).</li><li>صياغة الفرضيات التشخيصية وتحديد الأسباب المباشرة وغير المباشرة للمشكلة لتصنيف الحالة وصياغة خطة العمل المناسبة لها.</li></ul></li></ul>"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 2,
+    "quiz": "2. (العلاج) في طريقة خدمة الفرد، ومثال عملي يوضح الخطوات",
+    "options": [
+      "<p><b>العلاج في طريقة خدمة الفرد:</b><br>العلاج هو الخطوة المهنية المكملة للدراسة والتشخيص، ويهدف إلى إحداث تغييرات إيجابية في نسق العميل أو في بيئته أو كلاهما معاً، لإعادة التكيف والتوازن ووظائفه الاجتماعية. وينقسم العلاج إلى قسمين أساسيين:</p><p><b>أولاً: العلاج الذاتي (النفسي/الداخلي):</b> ويهدف إلى التعامل مع ذات العميل لتغيير اتجاهاته وسلوكياته، ويشمل:</p><ul><li><b>تدعيم الذات (المعونة النفسية):</b> مثل إزالة التوتر والتفريغ الوجداني والتعاطف والتأكيد.</li><li><b>تعديل الاستجابة والأعراض:</b> عبر الإيحاء والنصح والتأثير المباشر والتقصي.</li><li><b>تعديل العادات وبناء البصيرة:</b> عن طريق الاستبصار، التفسير، الإقناع، والتدعيم.</li></ul><p><b>ثانياً: العلاج البيئي (الخارجي):</b> ويهدف إلى تخفيف الضغوط البيئية المحيطة بالعميل، ويشمل:</p><ul><li><b>خدمات مباشرة:</b> تقديم مساعدات مادية، سكنية، علاجية، تشغيلية، وترويحية.</li><li><b>خدمات غير مباشرة:</b> تعديل اتجاهات وأسلوب معاملة المحيطين بالعميل (كالوالدين، الزوج، أو الأصدقاء) لتخفيف الضغط أو كسب تعاونهم في العلاج.</li></ul><hr><p><b>مثال عملي يوضح خطوات خدمة الفرد (دراسة – تشخيص – علاج):</b></p><ul><li><b>الحالة:</b> طالب مدرسي (14 سنة) يعاني من تراجع دراسي مفاجئ وسلوك عدواني تجاه زملائه.</li><li><b>الخطوة الأولى (الدراسة):</b> عقد المقابلات الفردية مع الطالب (العميل) لجمع البيانات الاستكشافية، وزيارة الأهل لملاحظة العلاقات الأسرية، والتواصل مع مربي الصف. تبيّن وجود تفكك وأسلوب قسوة من الأب بعد فقدانه لعمله.</li><li><b>الخطوة الثانية (التشخيص):</b> صياغة التقرير التشخيصي: <i>&quot;المشكلة تفكك سلوكي وتراجع دراسي ناتج عن ضغوط نفسية أسرية (سلوك الأب القاسي الناتج عن الضغط الاقتصادي) مما انعكس على العميل في شكل تفريغ عدواني وتشتت دراسي&quot;</i>.</li><li><b>الخطوة الثالثة (العلاج):</b><ul><li><b>علاج ذاتي:</b> عقد جلسات تفريغ وجداني مع الطالب، وتدريبه على ضبط النفس والاسترخاء (تعديل استجابة)، وتدعيم ثقته بذاته.</li><li><b>علاج بيئي غير مباشر:</b> الاستجابة مع نسق الأسرة بتوجيه الأب حول خطورة أسلوب القسوة، وتوجيه الأب لمكتب التشغيل المهني لإيجاد عمل.</li><li><b>علاج بيئي مباشر:</b> إشراك الطالب في نشاط رياضي بالمدرسة واستدعاء مدرس متطوع لتقويته دراسياً.</li></ul></li></ul>"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 3,
+    "quiz": "3. الخدمة الاجتماعية الوقائية (تعريفها، أهدافها، درجاتها، مستوياتها)",
+    "options": [
+      "<p><b>تعريف الخدمة الاجتماعية الوقائية:</b><br>هي مجموعة الأنشطة المهنية والأعمال المنظمة والتخطيط الذي يقوم به المختصون الاجتماعيون قبل ظهور المشكلات، بهدف تجنب أو منع أو تقليل الظروف والأسباب المؤدية للمشكلات المتنبأ بها (خاصة للفئات الأكثر عرضة للمخاطر)، وإقامة الظروف البيئية التي تدعم إنجاز الأفراد والجماعات لأدوارهم بشكل إيجابي.</p><p><b>أهداف الخدمة الاجتماعية الوقائية:</b></p><ul><li>مساعدة الناس على الوقاية من الوقوع في المشكلات الاجتماعية والنفسية والجسمية المتوقعة.</li><li>غرس الأهداف والقيم الاجتماعية الموجبة والمرغوبة التي تجعل حياة الناس أفضل.</li><li>تزويد الناس بالمهارات والخبرات والقدرات التي ترفع من كفاءتهم لحماية أنفسهم.</li><li>إقامة برامج الحفاظ على مناطق القوة والقدرات الحالية لدى الأفراد والجماعات.</li><li>تقليل الضغوط البيئية، ومواقف القلق، والأزمات، والعوامل غير المشجعة في المجتمع.</li><li>تقديم برامج إشباع الحاجات المشروعة (كالتأمينات، والضمان الاجتماعي، والتشغيل، والإسكان).</li><li>تعديل العادات والاتجاهات الشخصية لتصبح الوقاية جزءاً أساسياً في سلوك الأفراد والمنظمات.</li></ul><p><b>درجات الوقاية:</b></p><ul><li><b>الوقاية من الدرجة الأولى (الوقاية الأولية):</b> الإجراءات والتدابير الرامية لمنع حدوث المشكلات نهائياً ودرء أسبابها قبل وقوعها.</li><li><b>الوقاية من الدرجة الثانية (الوقاية الثانوية):</b> الاكتشاف المبكر للمشكلات عند ظهور أولى بوادرها، والتدخل المهني المبكر لمواجهتها حتى لا تستفحل أو تتفاقم.</li><li><b>الوقاية من الدرجة الثالثة (الوقاية الثلاثية):</b> الإجراءات التي تبذل بعد حدوث المشكلة عبر وضع الخطط العلاجية وإعادة التأهيل للأشخاص للحد من آثارها وإعادتهم لممارسة حياتهم الطبيعية.</li></ul><p><b>مستويات الوقاية (حسب تصنيف الوحدة الإنسانية والمجتمعية):</b></p><ul><li><b>حسب الوحدة الإنسانية:</b> الوقاية على مستوى الفرد، الجماعة، المنظمة/المؤسسة، والمجتمع.</li><li><b>حسب مستويات المجتمع:</b> المستوى الدولي/العالمي، المستوى الإقليمي، والمستوى المحلي (المحافظة/المدينة/القرية).</li><li><b>التصنيف البنائي:</b><ul><li><b>المستوى الصغير (Micro Level):</b> مستوى المستهدفين المباشرين والجماعات التي ينتمون إليها.</li><li><b>المستوى البيني (Mezzo Level):</b> العلاقات القائمة بين الأنساق المحيطة بالمستهدفين (مثل العلاقة بين الأسرة والجيرة).</li><li><b>المستوى الخارجي (Exo Level):</b> مستوى الإدارات، والحكومة المحلية، وأماكن العمل.</li><li><b>المستوى الكبير (Macro Level):</b> الجهات المسؤولة عن صنع القرارات الرئيسية، والسياسة الاجتماعية، والأيديولوجية الشاملة.</li></ul></li></ul>"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 4,
+    "quiz": "4. خصائص الخدمة الاجتماعية وشرح 5 منها + علاقتها بسياسة الرعاية الاجتماعية",
+    "options": [
+      "<p><b>خصائص الخدمة الاجتماعية (تعداد):</b></p><ol><li>الخدمة الاجتماعية منهج مزدوج.</li><li>لها أساليبها العلمية للعمل مع الناس.</li><li>تمتاز بالمرونة.</li><li>تنظر للإنسان على أنه وحدة متكاملة.</li><li>تتعامل مع الأفراد بطريقة الاتصال المباشر.</li><li>هدفها قد يكون علاجياً أو وقائياً أو إنمائياً.</li><li>لا تقتصر/تنحصر على خدمة فئة معينة.</li><li>نظام إنساني.</li><li>ليست علماً نظرياً (بل علم تطبيقي).</li></ol><p><b>شرح خمس خصائص فقط:</b></p><ul><li><b>الخدمة الاجتماعية منهج مزدوج:</b> لا تقتصر على جانب واحد؛ بل تجمع بين مساعدة الأفراد على التكيف والنمو مع النظم الاجتماعية القائمة من جهة، والعمل على تعديل وتغيير النظم الظالمة أو القاصرة في المجتمع لمقابلة احتياجات المواطنين من جهة أخرى.</li><li><b>تنظر للإنسان على أنه وحدة متكاملة:</b> لا تجزئ الإنسان؛ فالصحة تنظر إليه فيزيولوجياً، والتعليم ينظر إليه معرفياً، بينما الخدمة الاجتماعية تنظر للإنسان ككل متكامل (جسمياً، نفسياً، عقلياً، واجتماعياً) في تفاعله مع بيئته.</li><li><b>تتعامل مع الأفراد بطريقة الاتصال المباشر:</b> تعتمد على التفاعل والمواجهة المباشرة من خلال المقابلة الفردية أو الاجتماعات مع الجماعات الصغيرة والمجالس، مما يجعل قوة التوجيه والتأثير أكبر مقارنة بوسائل الإعلام العامة.</li><li><b>تمتاز بالمرونة:</b> تتصف بمرونة عالية تمكّنها والمختصين الاجتماعيين من التكيف والانتشار والانتقال بين الميادين والمشكلات المتجددة في المجتمعات المتغيرة سريعة النمو دون خوف أو تردد.</li><li><b>ليست علماً نظرياً (علم تطبيقي):</b> تندرج ضمن العلوم التطبيقية مثل الطب والتربية؛ فهي تستمد أصولها وقواعدها النظرية من العلوم الاجتماعية والإنسانية (كالاجتماع والنفس) لتطبيقها عملياً وميدانياً في مساعدة الأفراد والمجتمعات.</li></ul><p><b>علاقة الخدمة الاجتماعية بسياسة الرعاية الاجتماعية:</b> الارتباط بينهما وثيق وتأثيرهما متبادل:</p><ul><li>الخدمة الاجتماعية تساهم في تنفيذ سياسة الرعاية الاجتماعية ومدّ خدماتها لجميع المحتاجين بكفاءة وفاعلية.</li><li>يشارك المختصون الاجتماعيون في صياغة ورسم سياسة الرعاية الاجتماعية والتخطيط لها وتحديد الأولويات استناداً لخبراتهم الميدانية ونقل نبض الفئات المحرومة.</li><li>توضح سياسة الرعاية الاجتماعية للمهنة الاتجاهات والمناهج والقواعد والحدود الأيديولوجية للمجتمع التي تنظم المشروعات والبرامج وتمنع الارتجال.</li></ul>"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 5,
+    "quiz": "5. مبادئ الخدمة الاجتماعية وشرح (التقبل والسرية)",
+    "options": [
+      "<p><b>مبادئ الخدمة الاجتماعية (تعداد):</b></p><ol><li>مبدأ المساعدة الذاتية.</li><li>مبدأ التقبل.</li><li>مبدأ حق تقرير المصير.</li><li>مبدأ المشاركة.</li><li>مبدأ السرية.</li><li>مبدأ العلاقة المهنية.</li><li>مبدأ الدراسة العلمية.</li><li>مبدأ الموضوعية.</li><li>مبدأ التقويم الذاتي.</li></ol><p><b>شرح مبدأ التقبل (Acceptance):</b><br>يقصد به أن يتقبل المختص الاجتماعي العميل (فرداً أو جماعة أو مجتمعاً) كما هو بواقعه وخصائصه الإيجابية أو السلبية، وليس على الصورة التي يجب أن يكون عليها. ولا يعني التقبل بحال من الأحوال الموافقة على السلوكيات الخاطئة أو المنحرفة للعميل، وإنما يعني احترام إنسانيته وإبراز الاستعداد لمساعدته دون تأثر بالاعتبارات الذاتية أو التمييز بسبب السن، الجنس، الطبقة، أو المذهب السياسي.<br><b>ويظهر التقبل من خلال:</b> احترام العميل لذاته، احترام آرائه، وعدم التسرع في إصدار الأحكام السلبية عليه.</p><p><b>شرح مبدأ السرية (Confidentiality):</b><br>هو الالتزام الأخلاقي والمهني بحماية البيانات والمعلومات الخاصة التي أدلى بها العميل وتخزينها في طي الكتمان، وعدم إفشائها أو إتاحتها للغير إلا في حدود ضيقة جداً وبإذن العميل أو وفق استثناءات قانونية ومؤسسية محددة.<br><b>ويحقق تطبيق هذا المبدأ هدفين رئيسيين:</b></p><ul><li><b>هدف أخلاقي:</b> احترام حق الإنسان في حماية خصوصيته وحرمة حياته الشخصية.</li><li><b>هدف مهني:</b> إشعار العميل بالأمان والثقة والاطمئنان، مما يدفعه إلى الاسترسال والتعبير الصريح عما بداخل المشكلة، وهو ما يعد ركيزة أساسية لبناء العلاقة المهنية ونجاح عملية التشخيص والعلاج.</li></ul>"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 6,
+    "quiz": "6. المستويات والمعايير الأخلاقية لعملية المساعدة (السؤال البديل عن حلقة البحث)",
+    "options": [
+      "<p><b>أولاً: مستويات عملية المساعدة (الأنساق الاستهدافية):</b><br>تتدرج عملية المساعدة في الخدمة الاجتماعية عبر عدة مستويات بنائية للتعامل مع المشكلات، وهي:</p><ul><li><b>المستوى الفردي (خدمة الفرد):</b> التعامل المباشر مع الفرد (كعميل) لمساعدته على حل مشكلاته الذاتية أو البيئية وتحقيق توافقه النفسي والاجتماعي.</li><li><b>مستوى الأسرة:</b> التعامل مع الأسرة كنسق متكامل وأساسي للتنشئة الاجتماعية، من خلال تنظيم الاتصالات، وتعديل الأدوار والمكانات داخل البناء الأسري، وحل النزاعات الزوجية والأسرية.</li><li><b>مستوى الجماعات الصغيرة (خدمة الجماعة):</b> تقديم المساعدة في إطار جماعي (كالجماعات العلاجية أو الإرشادية) لاستثمار التفاعل الاجتماعي بين الأعضاء، وتوفير الدعم والمساندة وتعديل السلوك ومواجهة العزلة.</li><li><b>مستوى المنظمات والمؤسسات:</b> مساعدة المؤسسات على تطوير أساليب ممارستها وتوفير بيئة ورعاية اجتماعية أفضل للمستفيدين.</li><li><b>مستوى المجتمع المحلي والشامل (تنظيم المجتمع):</b> المساعدة على مستوى المجتمع عبر دراسة احتياجاته، وتنسيق الخدمات، واستثارة المشاركة الشعبية، وصنع السياسات الاجتماعية للتغلب على المشكلات العامة كالبطالة والأمية والانحراف.</li></ul><p><b>ثانياً: المعايير والأخلاقيات المهنية لعملية المساعدة:</b><br>تستند عملية المساعدة إلى دستور وميثاق أخلاقي يلتزم به الممارس الاجتماعي، ومن أبرز هذه المعايير:</p><ul><li><b>الإيمان بكرامة الإنسان وقيمته:</b> النظر إلى العميل على أنه أسمى ما في الوجود بصرف النظر عن ظروفه أو مشكلاته.</li><li><b>الموضوعية وعدم التحيز:</b> تجرد المختص من أهوائه ونوازعه الذاتية، وتقديم الخدمة دون تمييز بسبب اللون، الجنس، العقيدة، الطبقة، أو المذهب.</li><li><b>احترام حق تقرير المصير:</b> منح العميل الحرية الكاملة في اختيار القرارات والحلول المناسبة لحياته وعدم فرض الآراء والحلول القسرية عليه (ضمن الحدود المشروعة).</li><li><b>الالتزام بالسرية المهنية:</b> صيانة أسرار وحرمة حياة العملاء وعدم إفشائها لتوفير الاطمئنان والثقة.</li><li><b>الالتزام بأنساق العلاقات المهنية المؤقتة:</b> أن تكون العلاقة بين المختص والعميل علاقة مهنية موضوعية محددة بمدى إنجاز هدف المساعدة والتكيف، وليست علاقة شخصية أو منفعة ذاتية.</li></ul>"
+    ],
+    "correct": 0
+  }
+]
+
+
+            // رقم الواتساب (بصيغة دولية بدون + أو 00)
+            const WHATSAPP_NUMBER = '963985780023'; // قم بتعديل الرقم إذا لزم (بدون مسافات أو رموز)
+
+            // حالة التطبيق
+            let currentIndex = 0;
+            const totalQuestions = questionsData.length;
+            const visitedQuestions = new Set(); // لتتبع الأسئلة التي تمت زيارتها
+            let isMapVisible = false; // حالة الخريطة
+
+            // عناصر DOM
+            const quizArea = document.getElementById('quizArea');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const doubtBtn = document.getElementById('doubtBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const counterDisplay = document.getElementById('counterDisplay');
+            const questionsMapGrid = document.getElementById('questionsMapGrid');
+            const progressText = document.getElementById('progressText');
+            const questionsMap = document.getElementById('questionsMap');
+            const toggleMapBtn = document.getElementById('toggleMapBtn');
+            const closeMapBtn = document.getElementById('closeMapBtn');
+
+            const modalOverlay = document.getElementById('doubtModal');
+            const cancelDoubt = document.getElementById('cancelDoubt');
+            const submitDoubt = document.getElementById('submitDoubt');
+            const studentNameInput = document.getElementById('studentName');
+            const correctAnswerSelect = document.getElementById('correctAnswerSelect');
+            const doubtReasonInput = document.getElementById('doubtReason');
+
+            // دوال مساعدة
+            function renderQuestion(index) {
+                if (index < 0 || index >= totalQuestions) return;
+                const q = questionsData[index];
+                const correctIdx = q.correct;
+                const optionLetters = ['أ',
+                    'ب',
+                    'ج',
+                    'د'];
+
+                // إضافة السؤال الحالي إلى قائمة الأسئلة التي تمت زيارتها
+                visitedQuestions.add(index);
+
+                let optionsHtml = '';
+                q.options.forEach((opt, i) => {
+                    const isCorrect = (i === correctIdx);
+                    const letter = optionLetters[i] || String.fromCharCode(65+i);
+                    optionsHtml += `
+                    <div class="option-item ${isCorrect ? 'correct-option': ''}">
+                    <span class="option-letter">${letter}</span>
+                    <span>${opt}</span>
+                    ${isCorrect ? '<i class="fas fa-check-circle" style="color:#b8731a; margin-right:auto; font-size:1.2rem;"></i>': ''}
+                    </div>
+                    `;
+                });
+
+                // التحقق من وجود note - إذا كان موجوداً وغير فارغ نعرضه، وإلا نخفيه
+                const noteHtml = (q.note && q.note.trim() !== '') ? `
+                <div class="solution-note">
+
+                <div>
+                <p><strong> <i class="fas fa-lightbulb"></i> لماذا هذا الحل؟</strong><br>${q.note}</p>
+
+                </div>
+                </div>
+                ` : '';
+
+                const fullHtml = `
+                <div class="question-text">${q.quiz}</div>
+                <div class="options-grid">${optionsHtml}</div>
+                ${noteHtml}
+                <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; color:#7f6e60;">
+                <span><i class="fas fa-hashtag"></i> سؤال رقم ${q.id}</span>
+                <span><i class="fas fa-check-double"></i> الإجابة الصحيحة: ${optionLetters[correctIdx]}</span>
+                </div>
+                `;
+                quizArea.innerHTML = fullHtml;
+                updateCounter();
+                renderQuestionsMap();
+                updateProgress();
+            }
+
+            function updateCounter() {
+                counterDisplay.innerHTML = `<i class="fas fa-question-circle"></i> سؤال ${currentIndex + 1} من ${totalQuestions}`;
+            }
+
+            function updateProgress() {
+                const visitedCount = visitedQuestions.size;
+                progressText.textContent = `تمت الزيارة: ${visitedCount} من ${totalQuestions}`;
+            }
+
+            // رسم خريطة الأسئلة
+            function renderQuestionsMap() {
+                let mapHtml = '';
+                questionsData.forEach((q, index) => {
+                    const isActive = index === currentIndex;
+                    const isVisited = visitedQuestions.has(index);
+                    let btnClass = 'map-question-btn';
+                    if (isActive) btnClass += ' active';
+                    else if (isVisited) btnClass += ' answered';
+
+                    mapHtml += `
+                    <button class="${btnClass}" onclick="window.goToQuestion(${index})" title="السؤال ${q.id}">
+                    ${q.id}
+                    </button>
+                    `;
+                });
+                questionsMapGrid.innerHTML = mapHtml;
+            }
+
+            // الانتقال لسؤال محدد
+            window.goToQuestion = function(index) {
+                if (index >= 0 && index < totalQuestions) {
+                    currentIndex = index;
+                    renderQuestion(currentIndex);
+                    // تمرير للأعلى لمشاهدة السؤال
+                    window.scrollTo({
+                        top: 0, behavior: 'smooth'
+                    });
+                    // إغلاق الخريطة بعد اختيار سؤال
+                    hideMap();
+                }
+            };
+
+            // إظهار الخريطة
+            function showMap() {
+                questionsMap.classList.add('visible');
+                isMapVisible = true;
+                toggleMapBtn.innerHTML = '<i class="fas fa-times"></i> إخفاء خريطة الأسئلة';
+            }
+
+            // إخفاء الخريطة
+            function hideMap() {
+                questionsMap.classList.remove('visible');
+                isMapVisible = false;
+                toggleMapBtn.innerHTML = '<i class="fas fa-map"></i> إظهار خريطة الأسئلة';
+            }
+
+            // تبديل حالة الخريطة
+            function toggleMap() {
+                if (isMapVisible) {
+                    hideMap();
+                } else {
+                    showMap();
+                }
+            }
+
+            // التنقل
+            function goPrev() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion(currentIndex);
+                }
+            }
+
+            function goNext() {
+                if (currentIndex < totalQuestions - 1) {
+                    currentIndex++;
+                    renderQuestion(currentIndex);
+                }
+            }
+
+            // فتح وإغلاق المودال
+            function openModal() {
+                const currentQ = questionsData[currentIndex];
+                correctAnswerSelect.value = currentQ.correct.toString();
+                studentNameInput.value = '';
+                doubtReasonInput.value = '';
+                modalOverlay.classList.add('active');
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('active');
+            }
+
+            // الحصول على رابط السؤال الحالي
+            function getQuestionUrl(questionId) {
+                const baseUrl = window.location.href.split('?')[0];
+                return `${baseUrl}?question=${questionId}`;
+            }
+
+            // مشاركة السؤال
+            function shareQuestion() {
+                const currentQ = questionsData[currentIndex];
+                const questionUrl = getQuestionUrl(currentQ.id);
+                const shareText = `ساعدني في حل هذا السؤال:\n\n${currentQ.quiz}\n\n${questionUrl}`;
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'ساعدني في حل هذا السؤال',
+                        text: shareText,
+                    }).catch(err => {
+                        console.log('Error sharing:', err);
+                    });
+                } else {
+                    // Fallback للواتساب
+                    const encodedText = encodeURIComponent(shareText);
+                    const whatsappUrl = `https://wa.me/?text=${encodedText}`;
+                    window.open(whatsappUrl, '_blank');
+                }
+            }
+
+            // إرسال الشك عبر واتساب
+            function handleSubmitDoubt() {
+                const name = studentNameInput.value.trim();
+                const correctAnswer = correctAnswerSelect.value;
+                const reason = doubtReasonInput.value.trim();
+
+                if (!name) {
+                    alert('⚠️ يرجى إدخال اسمك للمشاركة في التصحيح');
+                    return;
+                }
+                if (!correctAnswer) {
+                    alert('⚠️ يرجى تحديد الإجابة الصحيحة من وجهة نظرك');
+                    return;
+                }
+                if (!reason) {
+                    alert('⚠️ يرجى كتابة سبب الاعتراض');
+                    return;
+                }
+
+                const currentQuestion = questionsData[currentIndex];
+                const optionLetters = ['أ',
+                    'ب',
+                    'ج',
+                    'د'];
+                const selectedCorrectText = currentQuestion.options[parseInt(correctAnswer)];
+                const questionUrl = getQuestionUrl(currentQuestion.id);
+
+                // بناء رسالة نصية منسقة
+                const message =
+                `📢 *تقرير مراجعة حل*\n\n` +
+                `👤 *الاسم:* ${name}\n` +
+                `📄 *السؤال رقم:* ${currentQuestion.id}\n` +
+                `❓ *نص السؤال:* ${currentQuestion.quiz}\n` +
+                `✅ *الإجابة الصحيحة المقترحة:* ${optionLetters[parseInt(correctAnswer)]} - ${selectedCorrectText}\n` +
+                `💬 *سبب الاعتراض:* ${reason}\n\n` +
+                `🔗 *رابط السؤال:* ${questionUrl}`;
+
+                // إنشاء رابط واتساب
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+                // فتح الرابط في نافذة جديدة
+                window.open(whatsappUrl, '_blank');
+
+                // إغلاق المودال بعد الإرسال
+                closeModal();
+
+                // عرض رسالة تأكيد
+                alert('✓ تم فتح واتساب لإرسال التصحيح. إذا لم يفتح تلقائياً، تحقق من اتصالك بالإنترنت.');
+
+                console.log('رسالة واتساب:', message);
+            }
+
+            // قراءة الـ query parameter عند تحميل الصفحة
+            function loadQuestionFromUrl() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const questionParam = urlParams.get('question');
+
+                if (questionParam) {
+                    const questionId = parseInt(questionParam);
+                    const questionIndex = questionsData.findIndex(q => q.id === questionId);
+
+                    if (questionIndex !== -1) {
+                        currentIndex = questionIndex;
+                        renderQuestion(currentIndex);
+
+                        // تحديث الرابط بدون إعادة تحميل الصفحة
+                        const baseUrl = window.location.href.split('?')[0];
+                        window.history.replaceState({}, document.title, baseUrl);
+
+                        // إظهار تنبيه
+                        setTimeout(() => {
+                            alert(`✓ تم فتح السؤال رقم ${questionId} من الرابط المشترك`);
+                        }, 300);
+                    }
+                }
+            }
+
+            // ربط الأحداث
+            prevBtn.addEventListener('click', goPrev);
+            nextBtn.addEventListener('click', goNext);
+            doubtBtn.addEventListener('click', openModal);
+            shareBtn.addEventListener('click', shareQuestion);
+            cancelDoubt.addEventListener('click', closeModal);
+            submitDoubt.addEventListener('click', handleSubmitDoubt);
+            toggleMapBtn.addEventListener('click', toggleMap);
+            closeMapBtn.addEventListener('click', hideMap);
+
+            // إغلاق المودال عند النقر خارج المحتوى
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+
+            // التهيئة
+            renderQuestion(currentIndex);
+
+            // تحميل السؤال من الرابط إذا وجد
+            loadQuestionFromUrl();
+        })();
+    </script>
+</body>
+</html>
