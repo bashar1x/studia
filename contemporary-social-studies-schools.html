@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حل الاختبار • baash.dev</title>
+    <meta property="og:url" content="https://bashar1x.github.io/bash">
+    <link rel="icon" type="image/png" href="https://iili.io/CZHaDeR.md.png">
+    <meta property="og:image" content="https://iili.io/CZHaDeR.md.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="حل الدورات السابقة، أسئلة متعددة للمواد، اختبارات للمواد">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fcf9f7 0%, #f0edea 100%);
+            min-height: 100vh;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            color: #2c2a2e;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .app-container {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 253, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03), 0 8px 16px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(184, 115, 26, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .header-title i {
+            font-size: 2.2rem;
+            color: #b8731a;
+            background: rgba(184, 115, 26, 0.1);
+            padding: 0.6rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 6px 12px rgba(184, 115, 26, 0.08);
+        }
+
+        .header-title h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            color: #2c2a2e;
+            background: linear-gradient(135deg, #2c2a2e 0%, #4a3728 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .credit-link {
+            font-style: italic;
+            font-size: 13px;
+            text-decoration-color: #FFC824;
+        }
+
+        .badge-page {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: #b8731a;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid rgba(184, 115, 26, 0.2);
+        }
+
+        .quiz-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            color: #1e1b1a;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .question-text::before {
+            content: "س";
+            position: absolute;
+            right: -0.2rem;
+            top: -0.3rem;
+            font-weight: 700;
+            font-size: 2.9rem;
+            color: #b8731a;
+            opacity: 0.25;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .option-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1rem 0.8rem;
+            border-radius: 1.5rem;
+            border: 1.5px solid rgba(0,0,0,0.04);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            color: #3a3533;
+            transition: all 0.25s;
+            cursor: default;
+            border-right: 5px solid transparent;
+        }
+
+        .option-item.correct-option {
+            background: #fef9f2;
+            border-right: 5px solid #b8731a;
+            border-color: rgba(184, 115, 26, 0.4);
+            box-shadow: 0 8px 18px rgba(184, 115, 26, 0.1);
+            color: #3a2c1a;
+        }
+
+        .option-item.wrong-option {
+            background: #fef5f5;
+            border-right: 5px solid #e74c3c;
+            border-color: rgba(231, 76, 60, 0.4);
+            box-shadow: 0 8px 18px rgba(231, 76, 60, 0.1);
+            color: #3a1c1c;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7f3ef;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 700;
+            color: #b8731a;
+            flex-shrink: 0;
+            font-size: 1rem;
+            border: 1px solid rgba(184,115,26,0.2);
+        }
+
+        .solution-note {
+            background: #fcf7f0;
+            border-radius: 1.5rem;
+            padding: 0.5rem 1rem;
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 1px dashed #b8731a50;
+            box-shadow: 0 5px 12px rgba(184, 115, 26, 0.05);
+        }
+
+        .solution-note i {
+            color: #b8731a;
+            font-size: 1.3rem;
+            margin-top: 0.2rem;
+        }
+
+        .solution-note p {
+            font-weight: 500;
+            color: #3e2e1e;
+            line-height: 1.5;
+        }
+
+        .source-badge {
+            background: rgba(255,255,255,0.7);
+            padding: 0.2rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #8a5a2a;
+            display: inline-block;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin: 2rem 0 1rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.25s;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            color: #2c2a2e;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: #ffffff;
+            color: #b8731a;
+            border: 1.5px solid rgba(184, 115, 26, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #fffaf3;
+            box-shadow: 0 10px 22px rgba(184, 115, 26, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #d9cfc5;
+            color: #4e4540;
+        }
+
+        .btn-outline:hover {
+            background: #ffffffd0;
+            border-color: #b8731a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .btn-map-toggle {
+            background: #f8f4f0;
+            color: #b8731a;
+            border: 1.5px solid rgba(184, 115, 26, 0.2);
+            margin: 0 auto;
+            display: flex;
+            width: auto;
+            padding: 0.8rem 1.8rem;
+        }
+
+        .btn-map-toggle:hover {
+            background: #fffaf3;
+            border-color: #b8731a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(184, 115, 26, 0.1);
+        }
+
+        .btn-exam-mode {
+            background: #b8731a;
+            color: white;
+            border: 1.5px solid #b8731a;
+            transition: all 0.25s;
+        }
+
+        .btn-exam-mode:hover {
+            background: #9e5f14;
+            border-color: #9e5f14;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(184, 115, 26, 0.2);
+        }
+
+        .btn-exam-mode.active {
+            background: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .btn-reset-progress {
+            background: #e74c3c10;
+            color: #e74c3c;
+            border: 1.5px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-reset-progress:hover {
+            background: #e74c3c20;
+            border-color: #e74c3c;
+            transform: translateY(-2px);
+        }
+
+        /* خريطة الأسئلة */
+        .questions-map {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(184, 115, 26, 0.15);
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .questions-map.visible {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .map-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2c2a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-title i {
+            color: #b8731a;
+        }
+
+        .map-close-btn {
+            background: transparent;
+            border: none;
+            color: #8d7f74;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .map-close-btn:hover {
+            color: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 0.8rem;
+            justify-items: center;
+        }
+
+        .map-question-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 1rem;
+            border: 2px solid #e8dfd6;
+            background: #fff;
+            color: #4a4240;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-question-btn:hover {
+            border-color: #b8731a;
+            background: #fef9f2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(184, 115, 26, 0.1);
+        }
+
+        .map-question-btn.active {
+            background: #b8731a;
+            color: white;
+            border-color: #b8731a;
+            box-shadow: 0 6px 16px rgba(184, 115, 26, 0.3);
+        }
+
+        .map-question-btn.answered {
+            background: #e8f5e9;
+            border-color: #66bb6a;
+        }
+
+        .map-question-btn.answered.active {
+            background: #b8731a;
+            border-color: #b8731a;
+            color: white;
+        }
+
+        .map-legend {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #6b5e52;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .legend-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-dot.current {
+            background: #b8731a;
+            border: 2px solid #b8731a;
+        }
+
+        .legend-dot.answered {
+            background: #e8f5e9;
+            border: 2px solid #66bb6a;
+        }
+
+        .legend-dot.unanswered {
+            background: #fff;
+            border: 2px solid #e8dfd6;
+        }
+
+        /* نافذة الشك */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 42, 46, 0.3);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #fefcf9;
+            border-radius: 2.5rem;
+            max-width: 520px;
+            width: 100%;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: scale(0.96);
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c2a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .modal-title i {
+            color: #b8731a;
+            font-size: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            color: #4f4640;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1.5px solid #e4dcd3;
+            border-radius: 1.4rem;
+            padding: 1rem 1.3rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #2c2a2e;
+            outline: none;
+            transition: 0.2s;
+            resize: vertical;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: #b8731a;
+            box-shadow: 0 0 0 4px rgba(184, 115, 26, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-submit {
+            background: #b8731a;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 18px rgba(184, 115, 26, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: #9e5f14;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1.5px solid #ccc1b6;
+            color: #4e4540;
+            padding: 0.9rem 1.8rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .warning-badge {
+            background: #c0392b10;
+            color: #c0392b;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #8d7f74;
+        }
+
+        .highlight {
+            background: #fef3e5;
+            padding: 0.1rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        /* نتائج الاختبار */
+        .results-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 42, 46, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s ease;
+            padding: 1rem;
+        }
+
+        .results-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .results-content {
+            background: #fefcf9;
+            border-radius: 2.5rem;
+            max-width: 600px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: scale(0.96);
+            transition: 0.3s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .results-modal.active .results-content {
+            transform: scale(1);
+        }
+
+        .results-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c2a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-title i {
+            color: #b8731a;
+            font-size: 2.5rem;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #b8731a;
+            margin: 1.5rem 0;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            color: #6b5e52;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .answers-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 1.5rem 0;
+        }
+
+        .answer-item {
+            background: #f8f4f0;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .answer-item.correct-answer {
+            background: #e8f5e9;
+            border-right: 4px solid #4caf50;
+        }
+
+        .answer-item.wrong-answer {
+            background: #fef5f5;
+            border-right: 4px solid #e74c3c;
+        }
+
+        .btn-show-answers {
+            background: #b8731a;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 2.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 18px rgba(184, 115, 26, 0.3);
+            margin: 0.5rem;
+        }
+
+        .btn-show-answers:hover {
+            background: #9e5f14;
+            transform: translateY(-2px);
+        }
+
+        .btn-retry {
+            background: transparent;
+            border: 1.5px solid #ccc1b6;
+            color: #4e4540;
+            padding: 0.9rem 1.8rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        .btn-retry:hover {
+            background: #f8f4f0;
+            border-color: #b8731a;
+            transform: translateY(-2px);
+        }
+
+        .results-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        /* رسالة تنبيه */
+        .alert-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e74c3c;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            z-index: 2000;
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+            animation: slideDownAlert 0.3s ease;
+            display: none;
+        }
+
+        .alert-message.show {
+            display: block;
+            animation: slideDownAlert 0.3s ease;
+        }
+
+        .alert-message.success {
+            background: #4caf50;
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        @keyframes slideDownAlert {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 0.7rem;
+                border-radius: 2rem;
+            }
+            .question-text {
+                font-size: 1.2rem;
+            }
+            .map-grid {
+                grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+                gap: 0.5rem;
+            }
+            .map-question-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+                border-radius: 0.8rem;
+            }
+            .score-display {
+                font-size: 2.5rem;
+            }
+        }
+
+        .truing {
+            font-size: 0.8rem;
+        }
+
+        .instagram-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1.2rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1.2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #4a3728;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes instaSoftPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .instagram-badge i.fa-instagram {
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: instaSoftPulse 2.5s infinite ease-in-out;
+            position: relative;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .instagram-badge:hover i.fa-instagram {
+            animation: none;
+            transform: scale(1.15);
+            transition: transform 0.3s ease;
+        }
+
+        .instagram-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #b8731a, #FFC824, transparent);
+            transition: right 0.5s ease;
+        }
+
+        .instagram-badge:hover::after {
+            right: 100%;
+        }
+
+        .instagram-badge:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(184, 115, 26, 0.5);
+            color: #2c1a0e;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 25px rgba(184, 115, 26, 0.15);
+        }
+
+        .instagram-badge:active {
+            transform: scale(0.98);
+            transition: all 0.1s ease;
+        }
+
+        .badge-text {
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: -0.2px;
+        }
+
+        .badge-arrow {
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            font-size: 0.7rem;
+            color: #b8731a;
+        }
+
+        .instagram-badge:hover .badge-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @media (hover: none) {
+            .instagram-badge:hover {
+                transform: translateY(0);
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .badge-arrow {
+                display: none;
+            }
+
+            .instagram-badge i.fa-instagram {
+                animation: instaSoftPulse 3s infinite ease-in-out;
+            }
+        }
+
+        .instagram-badge:focus-visible {
+            outline: 2px solid #b8731a;
+            outline-offset: 2px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="header-title">
+                <i class="fas fa-clipboard-check"></i>
+                <h1 id="pageTitle">حل الاختبار</h1>
+            </div>
+            <span onclick="location.href = 'https://www.instagram.com/baash.dev'" class="badge-page instagram-badge" role="link" tabindex="0" aria-label="زيارة حساب baash.dev على إنستغرام" title="تابعنا على إنستغرام">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+                <span class="badge-text">baash.dev</span>
+                <span class="badge-arrow"><i class="fas fa-arrow-left"></i></span>
+            </span>
+
+            <span class="badge-page"><i class="fas fa-book-open"></i>
+مئة سؤال في مدارس اجتماعية معاصرة
+            </span>
+        </div>
+
+        <!-- رسالة تنبيه -->
+        <div id="alertMessage" class="alert-message">
+            <i class="fas fa-exclamation-circle"></i> يرجى الإجابة على السؤال الحالي أولاً!
+        </div>
+
+        <!-- بطاقة السؤال الحالية -->
+        <div id="quizArea" class="quiz-card">
+            <!-- يتم ملء المحتوى بالجافاسكربت -->
+        </div>
+
+        <!-- خريطة الأسئلة (مخفية افتراضياً) -->
+        <div id="questionsMap" class="questions-map">
+            <div class="map-header">
+                <div class="map-title">
+                    <i class="fas fa-map"></i>
+                    خريطة الأسئلة
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="progressText" style="font-size: 0.9rem; color: #8d7f74;">
+                        تمت الزيارة: 0 من 3
+                    </span>
+                    <button id="closeMapBtn" class="map-close-btn" title="إغلاق الخريطة">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="questionsMapGrid" class="map-grid">
+                <!-- يتم ملء الخريطة بالجافاسكربت -->
+            </div>
+            <div class="map-legend">
+                <div class="legend-item">
+                    <span class="legend-dot current"></span>
+                    السؤال الحالي
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot answered"></span>
+                    تمت زيارته
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot unanswered"></span>
+                    لم تتم زيارته
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="button-group">
+            <button id="prevBtn" class="btn btn-outline"><i class="fas fa-arrow-right"></i> السابق</button>
+            <button id="nextBtn" class="btn btn-outline">التالي <i class="fas fa-arrow-left"></i></button>
+            <button id="toggleMapBtn" class="btn btn-primary">
+                <i class="fas fa-map"></i> إظهار خريطة الأسئلة
+            </button>
+            <button id="examModeBtn" class="btn btn-primary btn-exam-mode">
+                <i class="fas fa-pen"></i> وضع الاختبار
+            </button>
+            <button id="shareBtn" class="btn btn-primary"><i class="fas fa-share-alt"></i> مشاركة السؤال</button>
+            <button id="doubtBtn" class="btn btn-primary"><i class="fas fa-exclamation-triangle"></i> أشك في الحل</button>
+            <button id="resetProgressBtn" class="btn btn-primary btn-reset-progress">
+                <i class="fas fa-redo"></i> إعادة تعيين التقدم
+            </button>
+        </div>
+
+        <!-- تلميح العداد -->
+        <div class="footer-note">
+            <span id="counterDisplay" class="warning-badge"><i class="fas fa-question-circle"></i> سؤال 1 من 1</span>
+        </div>
+    </div>
+
+    <!-- نافذة الشك -->
+    <div id="doubtModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="fas fa-edit"></i> الإبلاغ عن خطأ
+            </div>
+            <p style="color: #4f4640; margin-bottom: 1.5rem; font-weight: 500;">
+                لماذا تعتقد أن هذا الحل غير صحيح؟ حدد الإجابة الصحيحة واسمك.
+            </p>
+
+            <div class="input-group">
+                <label>الاسم الكامل</label>
+                <input type="text" id="studentName" placeholder="أدخل اسمك للمشاركة في التصحيح">
+            </div>
+
+            <div class="input-group">
+                <label>الإجابة الصحيحة من وجهة نظرك</label>
+                <select id="correctAnswerSelect" style="width: 100%; background: rgba(255,255,255,0.8); border: 1.5px solid #e4dcd3; border-radius: 1.4rem; padding: 1rem; font-family: inherit; font-size: 1rem;">
+                    <option value="" disabled selected>اختر الإجابة</option>
+                    <option value="0">أ</option>
+                    <option value="1">ب</option>
+                    <option value="2">ج</option>
+                    <option value="3">د</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>شرح الاعتراض / لماذا الحل غلط؟</label>
+                <textarea id="doubtReason" rows="3" placeholder="اكتب الأسباب والتفاصيل..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancelDoubt" class="btn-cancel">إلغاء</button>
+                <button id="submitDoubt" class="btn-submit"><i class="fab fa-whatsapp"></i> إرسال عبر واتساب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة نتائج الاختبار -->
+    <div id="resultsModal" class="results-modal">
+        <div class="results-content">
+            <div class="results-title">
+                <i class="fas fa-trophy"></i>
+                نتائج الاختبار
+            </div>
+            <div class="score-display" id="scoreDisplay">0%</div>
+            <div class="score-label" id="scoreLabel">0 من 3 إجابات صحيحة</div>
+            <div class="answers-list" id="answersList" style="display: none;">
+                <!-- يتم ملء قائمة الإجابات هنا -->
+            </div>
+            <div class="results-actions">
+                <button id="showAnswersBtn" class="btn-show-answers">
+                    <i class="fas fa-eye"></i> عرض الإجابات
+                </button>
+                <button id="retryBtn" class="btn-retry">
+                    <i class="fas fa-redo"></i> إعادة الاختبار
+                </button>
+                <button id="closeResultsBtn" class="btn-cancel">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // بيانات الأسئلة
+            const questionsData =
+            
+            [
+  {
+    "id": 1,
+    "quiz": "ما السبب المحوري الذي أدى إلى ضرورة العودة للتراث الماركسي وتطويره مع الماركسية الجديدة؟",
+    "options": [
+      "إخفاق الوظيفية في تناول الواقع وافتراضها غير الواقعي لحالات التكامل والتوازن",
+      "اختفاء التناقضات بين أجهزة الدولة والمعيار الفعلي في عالم الحياة",
+      "انتهاء الكوارث الاقتصادية وتلاشي الحروب بعد الحربين العالميتين",
+      "تحقق التكافؤ التام بين الأغنياء والفقراء على المستوى العالمي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 2,
+    "quiz": "تمحورت محاولات التطوير الأساسية في الماركسية الجديدة حول مفهوم أساسي، وهو:",
+    "options": [
+      "إلغاء المنهج الجدلي تماماً والاعتماد على الحتمية التكنولوجية",
+      "إعادة العلاقات الجدلية بين المستوى التحتي والفوقي وتحرير الفوقي من التبعية الأحادية",
+      "اعتبار العامل الاقتصادي هو المفسر الوحيد والأوحد لكافة الظواهر الثقافية",
+      "الاعتماد الكلي على الوظيفية البنائية لفك التناقضات الطبقية"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "quiz": "وفقاً لـ (داراندورف)، أي مما يلي يُعد من التغيرات التي شهدتها المجتمعات الرأسمالية وأسهمت في ظهور الماركسية الجديدة؟",
+    "options": [
+      "تحلل رأس المال وتحلل الطبقة العاملة",
+      "ظهور دولة القانون والمواطنة نمو الطبقة الوسطى",
+      "توفر فرص الحراك الاجتماعي",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 4,
+    "quiz": "كيف نظر مفكرو الماركسية الجديدة إلى الأيديولوجية المبطنة في الفكر البرجوازي؟",
+    "options": [
+      "أنها أداة محايدة تسعى لرفع مستوى الوعي لدى الطبقة العمالية",
+      "أنها تعمل على تبرير الواقع والاستغلال وتكريس التخلف للدول النامية",
+      "أنها تمثل العلمية المطلقة المجرّدة من أي انحياز طبقي",
+      "أنها وسيلة لتقليل الفوارق بين الدول النامية والدول الرأسمالية"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "quiz": "تجلت القراءات الخاطئة للماركسية بعد وفاة كارل ماركس لدى الذين أخذوا بـ:",
+    "options": [
+      "الحتمية الاقتصادية",
+      "المنهج التأويلي الفينومينولوجي",
+      "التأويل الثقافي الجدلي",
+      "التحليل النفسي الفرويدي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 6,
+    "quiz": "يتميز اتجاه الماركسية الهيجلية من حيث المنهج بـ:",
+    "options": [
+      "الفصل التام بين عناصر البناء الاجتماعي وفصل الثقافة عن الاقتصاد",
+      "إحياء العلاقات الجدلية بين عناصر وأوجه المستوى الفوقي والتحتي",
+      "الأخذ بالحتمية الاقتصادية المباشرة ونفي دور الوعي",
+      "تطبيق المنهج التجريبي الوضعي الصارم ونفي الجدلية"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 7,
+    "quiz": "ما هما المفهومان الأساسيان اللذان ركز عليهما جورج لوكاش في تحليله للتغير والثورة والعقلانية؟",
+    "options": [
+      "الوعي والتشيؤ",
+      "التضامن الآلي والتضامن العضوي",
+      "المتغير المباشر والمتغير التابع",
+      "الفعل التقليدي والفعل العاطفي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 8,
+    "quiz": "يرى جورج لوكاش أن مفهوم التشيؤ لديه يوازي مفهوم ......... عند ماركس:",
+    "options": [
+      "الاغتراب أو الاستلاب",
+      "التضامن العضوي",
+      "التحضر",
+      "الانضباط الذاتي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 9,
+    "quiz": "ما المصادر الثلاثة التي اعتمد عليها جورج لوكاش في صياغة مفهوم التشيؤ؟",
+    "options": [
+      "صنمية السلعة لماركس، العقلانية لفيبر، الجانب العقلي الفكري لهيجل",
+      "التوزيع الطبقي لفيبر، البنيوية لليفي ستراوس، الوظيفية لبارسونز",
+      "الانتحار لدوركايم، العقد الاجتماعي لروسو، القوة لمكيافيلي",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 10,
+    "quiz": "ما المقصود بـ 'صنمية السلعة' لدى كارل ماركس كما اعتمد عليها لوكاش؟",
+    "options": [
+      "استبدال قيمة الاستعمال بالقيمة التبادلية للسلعة وتحويل العلاقات بين الناس إلى علاقات بين مواضيع",
+      "زيادة قيمة الاستعمال مجاناً لجميع أفراد المجتمع",
+      "إلغاء التبادل التجاري والاعتماد على الاكتفاء الذاتي",
+      "سيطرة الدولة الكلية على إنتاج كافة السلع وتوزيعها مجاناً"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 11,
+    "quiz": "قام لوكاش بتوسيع مفهوم التشيؤ مقارنة بماركس بحيث أصبح يشمل:",
+    "options": [
+      "المجال الاقتصادي وحسب دون سواه",
+      "أوجه الحياة الاجتماعية عامة في المجتمع الرأسمالي",
+      "المجتمعات البدائية والتقليدية فقط",
+      "القطاع الزراعي في الدول النامية"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 12,
+    "quiz": "انتقد لوكاش أصحاب المدرسة الوضعية في تحليلهم لعلاقة الفرد بالمجتمع لأنهم:",
+    "options": [
+      "يشيؤون البناءات والنظم الاجتماعية متجاوزين دور الأفراد باعتبارهم منفعلين",
+      "يعطون الأولوية الكلية للوعي الفردي المستقل على حساب البناء",
+      "يرفضون استخدام المناهج الكمية في دراسة المجتمع",
+      "يركزون على الفعل الثوري الجماعي بشكل مفرط"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 13,
+    "quiz": "تظهر الجدلية بين العقلانية والواقع الاجتماعي لدى لوكاش في نقد التناقض بين:",
+    "options": [
+      "البناءات والتنظيم الرسمي للعقلانية من جهة، والمضمون الحقيقي والواقعي للحياة الاجتماعية من جهة أخرى",
+      "النمو السكاني وتوافر الموارد الغذائية",
+      "العلوم الطبيعية والعلوم الإنسانية في المناهج البحثية",
+      "التكنولوجيا التقليدية والتكنولوجيا الرقمية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 14,
+    "quiz": "بخلاف ماركس الذي رأى أن أزمة الرأسمالية هي أزمة اقتصادية أساساً، ذهب لوكاش إلى أنها أزمة:",
+    "options": [
+      "عسكرية بامتياز",
+      "ثقافية أساساً",
+      "ديموغرافية جغرافية",
+      "تكنولوجية تقنية فقط"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 15,
+    "quiz": "ما المأخذ أو التناقض النظري الذي وُجّه لموقف لوكاش في تحليله للأزمة الثقافية؟",
+    "options": [
+      "أنه رغم تأكيده على الأزمة الثقافية جعل الأولوية للعامل الاقتصادي مما اختزل الدور الثقافي بالمؤثرات الاقتصادية",
+      "أنه ألغى الاقتصاد تماماً ولم يعترف بوجود أجهزة إنتاج",
+      "أنه رفض فكرة الثورة واعتبر التغير الاجتماعي مستحيلاً",
+      "أنه نادى بالعودة إلى الرأسمالية التقليدية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 16,
+    "quiz": "يُعتبر التركيز على دور الثقافة والوعي لدى أنطونيو جرامشي خروجاً عن مسار:",
+    "options": [
+      "الحتمية الاقتصادية",
+      "المنطق الجدلي",
+      "الماركسية الهيجلية",
+      "البنيوية المعاصرة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 17,
+    "quiz": "ما المقصود بـ 'المثقف العضوي' عند أنطونيو جرامشي؟",
+    "options": [
+      "المثقف الذي يعزل نفسه في الأكاديميات ولا يتدخل في السياسة",
+      "المثقف الملتزم فكراً ونشاطاً بقضايا الجماعة والطبقة التي ينتمي لها وخاصة العمال",
+      "المثقف الذي يعمل لصالح المؤسسات البرجوازية لتبرير الهيمنة",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 18,
+    "quiz": "كيف رأى جرامشي إمكانية التهيئة للفعل الثوري وتطوير الوعي؟",
+    "options": [
+      "عن طريق بناء مجتمع مدني بتشكيل تنظيمات مستقلة عن النظام السياسي القائم",
+      "من خلال الانضمام الكلي لأجهزة القهر التابعة للدولة البرجوازية",
+      "بالاعتماد التلقائي على الأزمة الاقتصادية دون حاجة لتنظيم أو وعي",
+      "بإلغاء الدور الذي يلعبه المثقفون والنخب الثقافية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 19,
+    "quiz": "ما الاستراتيجية التي تستخدمها الجماعات البرجوازية المسيطرة للإبقاء على هيمنتها وفق جرامشي؟",
+    "options": [
+      "استخدام أجهزة القهر وخلق أيديولوجية لتزييف الواقع",
+      "السماح بمظاهر المجتمع المدني بشرط أن تبقى تحت سيطرتها وتتبنى رؤاها",
+      "إعادة إنتاج المواقع بطرق مختلفة",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 20,
+    "quiz": "متى تبدأ الهيمنة بالانحسار والانهيار حسب تحليل جرامشي؟",
+    "options": [
+      "مع تطور وعي الطبقات المحرومة وتشكيل تنظيماتها المستقلة وبلورة ثقافة ثورية مضادة",
+      "بمجرد الانخفاض المفاجئ في أسعار السلع الاستهلاكية",
+      "عند صدور تشريعات جديدة من طبقة البرجوازية تلقائياً",
+      "عندما تتوقف الحروب والنزاعات العالمية نهائياً"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 21,
+    "quiz": "كان الهدف الأساسي لـ (لويس التوسير) من طرحه النظري هو:",
+    "options": [
+      "إعادة المعاني الحقيقية للماركسية كنظرية علمية كما تجلت في كتاب 'رأس المال'",
+      "دعوة الماركسيين للتحول إلى النظرية الوظيفية البنائية",
+      "تأكيد أولوية المخطوطات الفلسفية الشابة على كتاب رأس المال",
+      "تأسيس مدرسة تعتمد كلياً على التفسير الذاتي الفردي للتاريخ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 22,
+    "quiz": "كيف نظر لويس التوسير إلى التوجه الإنسانوي والذاتية في الفكر الاشتراكي؟",
+    "options": [
+      "اعتبر الإنسانية إيديولوجيا نخبوية ونظاماً فكرياً مشوهاً ورفضها",
+      "جعل الإنسانية والذاتية هي الأساس الوحيد لبناء النظرية العلمية",
+      "اعتبر أن الذات الفردية هي التي تصنع القوانين الاقتصادية حرّةً",
+      "وافق التوسير تماماً على أفكار ماركس الشاب حول الاغتراب الإنساني"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 23,
+    "quiz": "تأثر لويس التوسير في تحليله للبناء والأنشطة الفردية ببنيوية المفكر:",
+    "options": [
+      "كلود ليفي ستراوس",
+      "ماكس فيبر",
+      "أوجست كونت",
+      "تالكوت بارسونز"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 24,
+    "quiz": "كيف فسر التوسير قول ماركس 'أن نمط الإنتاج يقرر العملية العامة للحياة'؟",
+    "options": [
+      "أنها علاقة سببية كلية حتمية ومباشرة",
+      "أنها علاقة جزئية في إطار المنهج الجدلي وليست علاقة سببية كلية",
+      "أن الاقتصاد لا أثر له إطلاقاً على الحياة السياسية",
+      "أن التطور التاريخي يسير بفعل إرادة الأفراد الأحرار فقط"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 25,
+    "quiz": "أكد التوسير على 'استقلالية المستوى الفوقي'، ومؤدى ذلك أن:",
+    "options": [
+      "أوجه المستوى الفوقي لها استقلالية نسبية ويمكن أن تكون عوامل مهيمنة في تشكيل نمط الإنتاج",
+      "المستوى الفوقي مجرد انعكاس ميكانيكي تابع كلياً للقاعدة الاقتصادية",
+      "المستوى الفوقي يتكون حصرياً من التكنولوجيا والأدوات المادية",
+      "لا يوجد أي ارتباط بين المستوى التحتي والمستوى الفوقي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 26,
+    "quiz": "يتضمن تحليل نمط الإنتاج عند التوسير ثلاثة عوامل رئيسية هي:",
+    "options": [
+      "الاقتصاد والسياسة والإيديولوجيا",
+      "الدين والفن والجغرافيا",
+      "الوراثة والبيئة والسكان",
+      "الطب والنظرية والعمل"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 27,
+    "quiz": "ربط التوسير وجرامشي تشكل الثقافة والأيديولوجيا المهيمنة في المجتمع الرأسمالي بـ:",
+    "options": [
+      "نمط التعليم السائد الذي تسيطر عليه الطبقة الحاكمة",
+      "الفطرة الإنسانية المباشرة",
+      "المناخ والظروف الطبيعية",
+      "التكافؤ التام في توزيع الثروة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 28,
+    "quiz": "لماذا ينفي التوسير مبدأ الثورية عن 'الحركات الاجتماعية الفردية/الذاتية'؟",
+    "options": [
+      "لأنه يرى أن لب النظرية الماركسية هو البناء الاجتماعي والقوانين التي تحكمه وليس الفاعلين الأحرار",
+      "لأنه يعتقد أن الحركات الاجتماعية أداة في يد البرجوازية دائماً",
+      "لأنه يرفض فكرة الصراع الطبقي نهائياً",
+      "لأنه يعتبر الاقتصاد مجرد وهم لا وجود له"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 29,
+    "quiz": "حاول ألان تورين (Alain Touraine) في كتابه 'إنتاج المجتمع' تناول التنظيمات الاجتماعية من منظور:",
+    "options": [
+      "تاريخي قائم على افتراض وجود التناقض والصراع كمنطلق أساسي",
+      "ستاتيكي يسعى لإثبات التوازن والانسجام المطلق",
+      "بيولوجي تشريحي يماثل بين المجتمع والكائن الحي",
+      "رياضي كمي مجرد عن التاريخ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 30,
+    "quiz": "وفقاً لألان تورين، يجعل التباين واللامساواة في ملكية ......... أساس عملية الصراع:",
+    "options": [
+      "القوة",
+      "وسائل النقل",
+      "العاطفة",
+      "الشهادات الفخرية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 31,
+    "quiz": "ما المقصود بـ 'التاريخانية' (Historicity) عند ألان تورين؟",
+    "options": [
+      "تملك الطبقة المسيطرة القدرة على التوجيه الاجتماعي والثقافي بالشكل الذي يتطابق مع مصالحها",
+      "تدوين الأحداث التاريخية في السجلات الرسمية للدولة فقط",
+      "الجمود التاريخي وعدم قدرة المجتمعات على التغير",
+      "دراسة الآثار القديمة والمتاحف"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 32,
+    "quiz": "تستند السيطرة لدى الطبقة المهيمنة في تحليل تورين إلى ركائز منها 'تملك صيغة المعرفة'، وتعني:",
+    "options": [
+      "السيطرة على المعرفة العلمية والاجتماعية والتشريعية وتوظيفها وضع البرامج وإنتاجها",
+      "احتفاظ الدولة بالكتب القديمة في المكتبات المغلقة",
+      "منع التعليم نهائياً عن جميع الطبقات الاجتماعية",
+      "قصر المعرفة على العلوم الطبيعية دون الاجتماعية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 33,
+    "quiz": "تتميز المقاومة والحركات الاجتماعية المعاصرة عند ألان تورين بأنها مقاومة:",
+    "options": [
+      "ترتكز إلى تحرير الفرد واستقلالية خبراته وتعبيره ضد السيطرة المؤسسية والبيروقراطية",
+      "فئوية ضيقة تسعى لتحقيق مصالح شخصية فقط",
+      "عسكرية مسلحة تهدف لإلغاء الصناعة",
+      "تقليدية تطالب بالعودة إلى الإقطاع"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 34,
+    "quiz": "كان الهمّ النظري الأول لـ (بيير بوردو) هو محاولة:",
+    "options": [
+      "ردم الهوة بين الذاتي والموضوعي في الحياة الاجتماعية والتنظير",
+      "إثبات التفوق المطلق للمنهج الوضعي التجريبي",
+      "إلغاء المفاهيم الطبقية تماماً من علم الاجتماع",
+      "الفصل التام بين الهابيتوس والمجال"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 35,
+    "quiz": "ما المفهوم الذي طوره بوردو ليعبر عن 'المنطلقات الشخصية المكتسبة نتاج تفاعل الفرد مع محيطه الطبقي'؟",
+    "options": [
+      "الهابيتوس (Habitus)",
+      "التضامن الآلي",
+      "العقل الأداتي",
+      "السردية الكبرى"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 36,
+    "quiz": "يتميز مفهوم 'الهابيتوس' عند بوردو بخصائص رئيسية منها:",
+    "options": [
+      "المرونة والاحتمالية، حيث يوجه الفعل دون حتمية تقييدية صارمة",
+      "الحتمية المطلقة التي تلغي إمكانية الاختيار لدى الفرد",
+      "أنه مفهوم جيني يولد مع الإنسان ولا يتأثر بالتنشئة",
+      "أنه يقتصر على الوعي الشديد والحسابات العقلانية الدقيقة فقط"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 37,
+    "quiz": "ما أنواع رأس المال التي حددها بيير بوردو في تحليله التراتبي؟",
+    "options": [
+      "رأس المال الاقتصادي، الاجتماعي، الثقافي، والرمزية المرتبطة بها",
+      "رأس المال المالي العقاري فقط",
+      "رأس المال السياسي والصحي فقط",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 38,
+    "quiz": "أي أشكال رأس المال يعتبره بوردو الأهم في النظام الرأسمالي لإمكانية تحويله وتوريثه؟",
+    "options": [
+      "رأس المال الاقتصادي",
+      "رأس المال العاطفي",
+      "رأس المال اللغوي",
+      "رأس المال الجغرافي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 39,
+    "quiz": "يُقصد بـ 'رأس المال الرمزي' لدى بيير بوردو:",
+    "options": [
+      "ما يتضمنه رأس المال الثقافي والاجتماعي من معان وأفكار ومعتقدات تمنح المشروعية والهيبة",
+      "العملات النقدية والذهب الموجود في البنوك",
+      "الأجهزة والمعدات الصناعية الحديثة",
+      "الشهادات المزورة غير المعتمدة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 40,
+    "quiz": "ما المقصود بـ 'المجال' (Field) في أطروحة بيير بوردو؟",
+    "options": [
+      "نشاط محدد في الحياة له تنظيمه وقواعده وتراتب مكاناته (مثل مجال الطب أو التعليم)",
+      "المساحة الجغرافية الزراعية الخالية من السكان",
+      "القطاع العسكري والشرطي حبراً على ورق",
+      "السوق المالي العالمي لأسهم الشركات فقط"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 41,
+    "quiz": "يتشكل التباين والتنافس بين أعضاء المجال الاجتماعي عند بوردو بناءً على التباين في:",
+    "options": [
+      "ملكية أشكال رأس المال (الاقتصادي والثقافي)",
+      "الطول والوزن والخصائص البيولوجية",
+      "درجة التدين الفردي الظاهري فقط",
+      "السرعة في إنجاز المهام اليدوية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 42,
+    "quiz": "ما المفهوم الذي استخدمه بوردو لوصف 'السلطة التي تمارس على الأفراد بالتواطؤ معهم من خلال التشريعات والبنى العقلية'؟",
+    "options": [
+      "العنف الرمزي (Symbolic Violence)",
+      "القهر الجسدي المباشر",
+      "القانون الجنائي",
+      "الردع العسكري"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 43,
+    "quiz": "يتجسد العنف الرمزي بشقين رئيسيين هما:",
+    "options": [
+      "موضوعي (التشريعات) وذاتي (البنى العقلية والتصورات)",
+      "اقتصادي (الضرائب) وسياسي (الانتخابات)",
+      "عسكري (السلاح) وثقافي (الكتب)",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 44,
+    "quiz": "تتحقق الممارسة الاجتماعية عند بوردو من خلال المعادلة التي تربط بين المفاهيم الثلاثة:",
+    "options": [
+      "الهابيتوس ورأس المال والمجال",
+      "البناء والوظيفة والتكيف",
+      "الوعي واللاوعي والأنا العليا",
+      "المثير والاستجابة والتعزيز"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 45,
+    "quiz": "ينتهي بوردو إلى أن أزمة علم الاجتماع ناتجة عن:",
+    "options": [
+      "نظريات دون ركيزة أمبريقية، أو أعمال أمبريقية دون توجيهات نظرية",
+      "زيادة التمويل المالي للبحوث الاجتماعية",
+      "الاعتماد الزائد على العلوم الطبيعية والرياضيات",
+      "قلة المتخصصين في دراسة التراث الكلاسيكي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 46,
+    "quiz": "ارتكزت محاولات تجديد الماركسية كلياً على عدة نقاط، منها:",
+    "options": [
+      "نقد الحتمية الاقتصادية وإعادة العلاقة الجدلية بين المستوى التحتي والفوقي",
+      "إدخال البعد الذاتي وتجاوز العلاقة الأحادية بين البناء والفعل",
+      "إعطاء دور مستقل نسبياً للثقافة والوعي",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 47,
+    "quiz": "شعر الباحثون بالتأثير الفعلي لاتجاه ما بعد الحداثة في علم الاجتماع منذ:",
+    "options": [
+      "منتصف ثمانينيات القرن العشرين",
+      "بداية القرن الثامن عشر",
+      "أعقاب الثورة الفرنسية مباشرة",
+      "مطلع القرن التاسع عشر"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 48,
+    "quiz": "تشير عبارة 'العصر الحديث / الحداثة' في أدبيات علم الاجتماع إلى الفكر الممتد من:",
+    "options": [
+      "حركة التنوير (القرن 18) وحتى أواخر القرن العشرين",
+      "العصور الوسطى حتى سقوط الإمبراطورية الرومانية",
+      "بداية القرن الحادي والعشرين حتى اليوم",
+      "العصر الحجري حتى اكتشاف الزراعة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 49,
+    "quiz": "أي مما يلي يُعد من المسلمات الثلاث لعلم الاجتماع الحديث التي انتقدتها ما بعد الحداثة؟",
+    "options": [
+      "إمكانية توليد معرفة موضوعية محايدة برهانها الدليل الإمبيريقي",
+      "إمكانية الانتفاع بالمعرفة المنهجية لفهم وتخفيف المشكلات الاجتماعية",
+      "إمكانية تعميم المعرفة لتقديم رؤية شاملة للمجتمعات والأبنية",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 50,
+    "quiz": "ما الموقف الأساسي لمفكري ما بعد الحداثة تجاه 'النظريات الكبرى' (Grand Narratives)؟",
+    "options": [
+      "يرفضونها كلياً ويعتبرونها غير مقبولة وغير ممكّنة لأنها تدعي تقديم تفسيرات شاملة",
+      "يدعمونها بشدة ويطالبون بتعميمها على جميع المجتمعات",
+      "يعتبرونها المصدر الوحيد والنهائي للحقيقة العلمية المطلقة",
+      "يدعون إلى دمجها في نظرية كبرى واحدة موحدة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 51,
+    "quiz": "ترتبط عبارة 'وفاة السردية' في فكر ما بعد الحداثة بـ:",
+    "options": [
+      "هبوط منزلة التفسيرات الشاملة والقوانين الاجتماعية العامة",
+      "توقف كتابة الروايات والقصص الأدبية",
+      "انتهاء استخدام اللغة في التواصل اليومي",
+      "انقراض المناهج التاريخية في دراسة العلوم"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 52,
+    "quiz": "يتميز موقف ما بعد الحداثة المعرفي بـ 'النسبية'، ومفادها أن:",
+    "options": [
+      "لا توجد حقيقة موضوعية مطلقة، والمعرفة بأسرها ذات صلة بالسياق والأبنية",
+      "هناك حقيقة علمية واحدة ثابتة يمكن الوصول إليها بالقياس الدقيق",
+      "العلم التجريبي يلغي تماماً التباين في التفسيرات والآراء",
+      "المعرفة الصادقة هي المعرفة المنقولة عن السلطة السياسية فقط"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 53,
+    "quiz": "ما المقصود بمفهوم 'التفكيك' (Deconstruction) الذي يستخدمه مفكرو ما بعد الحداثة؟",
+    "options": [
+      "النقد الداخلي للنصوص والأفكار لإثبات نسبية المعرفة وعدم ثبات المراجع",
+      "هدم المباني والمؤسسات الفيزيائية في المجتمع",
+      "إعادة بناء المصانع القديمة بأساليب حديثة",
+      "تفكيك الأجهزة التقنية للتعرف على مكوناتها المادية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 54,
+    "quiz": "يشير مفهوم 'موت الموضوع' عند ما بعد الحداثيين إلى:",
+    "options": [
+      "عجز الباحثين عن الوصول إلى فهم صارم ملزم للحياة الاجتماعية وتحديد موقع الإصلاح موضوعياً",
+      "وفاة العلماء والمتخصصين في علم الاجتماع",
+      "اختفاء الظواهر الاجتماعية من الواقع العملي",
+      "تحول الإنسان إلى آلة صماء لا تشعر"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 55,
+    "quiz": "ما البديل الذي اقترحه ليوتار وبودريار كرد فعل لوفاة السرديات الكبرى؟",
+    "options": [
+      "بلورة 'سرديات صغيرة' محدودة تنطوي على فهم تفصيلي للسياقات المتعارضة",
+      "الامتناع التام عن إنجاز أي دراسات أو بحوث اجتماعية",
+      "العودة المباشرة إلى النظرية الوظيفية التقليدية",
+      "تبني الأيديولوجيات الدينية المغلقة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 56,
+    "quiz": "يدعو مفكرو ما بعد الحداثة إلى 'الانتقائية النظرية'، وتني:",
+    "options": [
+      "استعارة الأفكار من طائفة متنوعة من التوجهات النظرية لتوفير أساس الجدل دون الالتزام بمفهوم محدد",
+      "الالتزام الصارم بنظرية عالم واحد فقط وتطبيقها في كل البحوث",
+      "رفض كافة النظريات والاعتماد على الانطباعات الشخصية العفوية",
+      "اختيار النظريات بناءً على سهولة المصطلحات الواردة فيها"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 57,
+    "quiz": "من خصائص ما بعد الحداثة 'تفكيك الحدود بين التخصصات'، ويقصد به:",
+    "options": [
+      "خلق منظور متعدد التخصصات والأبعاد يركب الأفكار من حقول فكرية متنوعة",
+      "إلغاء الجامعات والكليات الأكاديمية تماماً",
+      "دمج العلوم الطبيعية بالعلوم الشرعية في مقرر واحد",
+      "منع أصحاب التخصصات المختلفة من الحوار بين بعضهم البعض"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 58,
+    "quiz": "حدد ستريناتي (Strinati) ملامح أساسية لما بعد الحداثة ودلالاتها على الثقافة الجماهيرية، منها:",
+    "options": [
+      "انهيار التمييز بين الثقافة والمجتمع والاهتمام بالأسلوب على حساب المضمون",
+      "تحطيم الفارق بين الثقافة الراقية (الفن) والثقافة الجماهيرية",
+      "التشوش فيما يتصل بالزمان والمكان وانهيار السرديات الكبرى",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 59,
+    "quiz": "ما المقصود بـ 'الاهتمام بالأسلوب على حساب المضمون' في الثقافة الجماهيرية وفق ستريناتي؟",
+    "options": [
+      "الهوس بالصور والعلامات التجارية بحيث نشتري المنتج لأجل اللافتة وليس لمنفعته الذاتية",
+      "التركيز على جودة الخامات والتصنيع الداخلي للسلعة فقط",
+      "انخفاض أسعار جميع المنتجات الاستهلاكية بشكل ملحوظ",
+      "شراء المنتجات بناءً على الفحوصات الفنية والمخبرية الصارمة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 60,
+    "quiz": "كيف يتجلى 'تحطيم الفارق بين الثقافة الراقية والثقافة الجماهيرية'؟",
+    "options": [
+      "في عالم الإعلانات حيث تُسوق المنتجات بدمج ثقافة النخبة مع الثقافة الشعبية",
+      "في اقتصار الفن الرفيع على المتاحف والمهرجانات المغلقة فقط",
+      "في منع التلفزيون والإعلام من عرض الأعمال الفنية الكلاسيكية",
+      "في توحيد أجور الفنانين والجمهور على حد سواء"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 61,
+    "quiz": "كيف توصف الثقافة والفن في ظل انهيار السرديات الكبرى عند ما بعد الحداثيين؟",
+    "options": [
+      "تحولهما إلى أفكار تُقتبس وتُجمع كـ 'كولاج' (Collage) دون ادعاء تمثيل حقيقة أصيلة",
+      "أنهما أصبحا يعكسان الواقع الإنساني بدقة متناهية وعلمية مطلق",
+      "أنهما اختفيا تماماً من الحياة الاجتماعية اليومية",
+      "أنهما أصبحا أداة في يد الكنيسة والمعابد حصراً"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 62,
+    "quiz": "من أوجه القصور والنقد الموجه لاتجاه ما بعد الحداثة أن أفكارها:",
+    "options": [
+      "بسيطة في جوهرها لكن لغتها وخطابها معقد يصعب فهمه وتحليلها مجرد لا يساعد في المشكلات العملية",
+      "واضحة جداً وسهلة التطبيق لدرجة السطحية",
+      "تعتمد كلياً على الأرقام والإحصاءات الرياضية المعقدة",
+      "تطالب بالعودة إلى النظام الإقطاعي القديم"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 63,
+    "quiz": "وجه (أنتوني جيدنز) نقداً لما بعد الحداثة مشيراً إلى أن:",
+    "options": [
+      "رفض السرديات الكبرى أمر لا جدوى منه، وأن الوقوع في 'موت الموضوع' ينتقص من إسهامات الإصلاح",
+      "ما بعد الحداثة هي النظرية الوحيدة القادرة على حل المشكلات البشرية",
+      "علم الاجتماع يجب أن يتوقف فوراً عن دراسة الثقافة",
+      "السرديات الكبرى صحيحة 100% ويجب تطبيقها بالقوة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 64,
+    "quiz": "وقع مفكرو ما بعد الحداثة في تناقض إحراجي نقدياً لأنهم عندما يبسطون فلسفتهم يسلمون بأن أفكارهم تساعد على الفهم، مما يجعلهم:",
+    "options": [
+      "عرضة لنفس النقد الذي يوجهونه للآخرين بالوقوع في السرد الإخباري",
+      "علماء وضعيين تقليديين كـ أوجست كونت",
+      "مؤيدين تامين للماركسية اللينينية",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 65,
+    "quiz": "تأسس 'معهد فرانكفورت للبحث الاجتماعي' الذي انطلقت منه النظرية النقدية في عام:",
+    "options": [
+      "1923م",
+      "1950م",
+      "1848م",
+      "1989م"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 66,
+    "quiz": "تجمع الآراء على أن المؤسسين الأوائل والجيل الأول للنظرية النقدية الجدلية هم المفكرون الثلاثة:",
+    "options": [
+      "أدورنو، ماركوز، هوركهايمر",
+      "لوكاش، جرامشي، التوسير",
+      "بوردو، تورين، ليفي ستراوس",
+      "ليوتار، بودريار، دريدا"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 67,
+    "quiz": "من أبرز ممثلي 'الجيل الثاني' لمدرسة فرانكفورت والنظرية النقدية المفكر الفيلسوف:",
+    "options": [
+      "يورجن هابرماس (Jürgen Habermas)",
+      "كارل ماركس",
+      "ماكس فيبر",
+      "إريك فروم"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 68,
+    "quiz": "بلغت مدرسة فرانكفورت ذروة تأثيرها في السبعينيات عندما أدمجت الحركة الطلابية أفكارها في أيديولوجيتها، وخاصة أفكار المفكر:",
+    "options": [
+      "هربرت ماركوز (Herbert Marcuse)",
+      "أوجست كونت",
+      "تالكوت بارسونز",
+      "إميل دوركايم"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 69,
+    "quiz": "ما المصادر الفكرية والجذور العقلية التي أثرت في تشكيل النظرية النقدية لمدرسة فرانكفورت؟",
+    "options": [
+      "تراث الفلسفة المثالية (هيجل) والمخطوطات المبكرة لماركس الشاب",
+      "سوسيولوجيا ماكس فيبر والتحليل النفسي لسيجموند فرويد",
+      "أفكار لوكاش وكورش وفلسفة الظاهرات والوجودية",
+      "كل ما سبق صحيح"
+    ],
+    "correct": 3
+  },
+  {
+    "id": 70,
+    "quiz": "تُعتبر مقولة 'التشيؤ والاغتراب' بالنسبة لفلاسفة النظرية النقدية بمثابة:",
+    "options": [
+      "النواة المركزية والإطار المرجعي لمعظم مناقشاتهم للمجتمع الصناعي",
+      "مفهوم ثانوي تم استبعاده وتكذيبه نهائياً",
+      "ظاهرة ايجابية تعزز حرية الفرد وفاعليته",
+      "خيار اقتصادي يقتصر على المجتمعات النامية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 71,
+    "quiz": "كيف يظهر التشيؤ والاغتراب في 'علاقات العمل الصناعية والرأسمالية'؟",
+    "options": [
+      "تحول الإنسان إلى مجرد عنصر أو عجلة صغيرة قابلة للاستبدال تحت ضغط الآلية والأتمتة",
+      "زيادة استقلالية العامل وقدرته على التحكم المطلق في وسائل الإنتاج",
+      "تحويل العمل إلى نشاط ترفيهي قائم على الإبداع الحر كلياً",
+      "القضاء التام على تقسيم العمل والتخصص"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 72,
+    "quiz": "تختلف النظرية النقدية عن 'الماركسية اللينينية' في تفسير الاغتراب، حيث تراها الماركسية اللينينية راجعة لـ:",
+    "options": [
+      "أسباب اقتصادية محضة مرهونة بإلغاء الملكية الخاصة، بينما تراها النقدية أعمق من ذلك",
+      "أسباب دينية وعقائدية حصراً",
+      "طبيعة بيولوجية في الإنسان لا يمكن تغييرها",
+      "خلل في تطبيق المناهج الرياضية والكمية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 73,
+    "quiz": "تتبع أدورنو وهوركهايمر أثر التشيؤ والاغتراب على الفن والإبداع، وبيّنا أن العمل الفني انحط إلى:",
+    "options": [
+      "حضيض السلعة في سوق الاستهلاك والتسلية والترفيه السطحي في أوقات الفراغ",
+      "أعلى درجات الأصالة والسمو الروحي غير المسبوق",
+      "وسيلة حصرية لتطوير العلوم الطبيعية",
+      "أداة لإلغاء جميع أشكال الرأسمالية فوراً"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 74,
+    "quiz": "يُقصد بـ 'العقل الأداتي' (Instrumental Reason) أو العقلانية التقنية:",
+    "options": [
+      "نمط تفكير سائد في المجتمع الحديث يجعل قيمة العقل إجرائية في إحكام السيطرة والتحكم",
+      "التفكير الروحي التأملي الحر المبتعد عن أهداف المنافع",
+      "العقل الثوري الذي يهدف لتحرير الإنسان من القمع",
+      "القدرة على ابتكار الآلات الفنية الجميلة دون غرض مادي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 75,
+    "quiz": "وصف هربرت ماركوز التفكير الأداتي السائد بـ:",
+    "options": [
+      "التفكير ذي البعد الواحد (One-Dimensional Thought)",
+      "التفكير الشمولي متعدد الأبعاد",
+      "التفكير الفينومينولوجي الخالص",
+      "التفكير الجدلي المفتوح"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 76,
+    "quiz": "يتضح العقل الأداتي بأجلى صورة في أسلوب التفكير العلمي والتقني كما تعبر عنه:",
+    "options": [
+      "الفلسفة الوضعية والفلسفة البراجماتية (العملية)",
+      "الفلسفة الصوفية والروحية",
+      "الرواد الأوائل للمدرسة الهيجلية",
+      "المناهج الفردية التأويلية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 77,
+    "quiz": "يرى ماركوز أن 'منطق السيطرة' الكامن في أسلوب التفكير العلمي الأداتي يجد جذوره القديمة في:",
+    "options": [
+      "المنطق الأرسطي الذي يخضع الموضوعات لقوانين التنظيم والحساب",
+      "سقراط واهتمامه بالأخلاق والفضيلة",
+      "أفلاطون وعالم الميدل والمثاليات",
+      "الفلسفة الشرقية الهندية والبوذية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 78,
+    "quiz": "من نتائج طغيان 'العقلانية التقنية والتكميم' على الحياة الاجتماعية كما يرى أدورنو:",
+    "options": [
+      "تضاؤل الجوانب الكيفية والتسوية بين الفروق الفردية والتضييق على الحرية",
+      "ازدهار الفروق الفردية الكيفية وإتاحة حرية بلا حدود",
+      "القضاء على البيروقراطية والنظم الإدارية القاسية",
+      "تحقيق المساواة الأخلاقية والروحية الكاملة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 79,
+    "quiz": "استند هربرت ماركوز في مقولته عن 'القمع والتسلط' إلى أفكار الفيلسوف والمحلل النفسي:",
+    "options": [
+      "سيجموند فرويد (Sigmund Freud)",
+      "جون لوك",
+      "آدم سميث",
+      "جان جاك روسو"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 80,
+    "quiz": "ما التعديل/الإضافة الأساسية التي أضافها ماركوز على أطروحة فرويد بشأن الكبت والقمع؟",
+    "options": [
+      "أن هناك 'قمعاً فائضاً' غير ضروري فرضته مصالح السلطة ومؤسساتها المتقدمة",
+      "أن القمع الضروري غير موجود إطلاقاً في أي مجتمع إنساني",
+      "أن المجتمعات الرأسمالية خالية تماماً من القمع والتسلط",
+      "أن القمع يقتصر على الأطفال في المراحل الأولى للتنشئة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 81,
+    "quiz": "كيف تؤثر أجهزة الإعلام والدعاية والتسويق في مجتمعات الرخاء الصناعية وفق ماركوز؟",
+    "options": [
+      "تخلق في الناس حاجات مادية وروحية زائفة وتوحد سلوكهم ليتوهموا السعادة بينما يطول شقاؤهم",
+      "توقظ في الناس الوعي الطبقي الثوري الحقيقي لرفض الاستغلال",
+      "تساعد الناس على التخلص من الاستهلاك والعودة إلى الطبيعة",
+      "تقدم معلومات محايدة موضوعية مجردة من أي هدف تجاري أو سياسي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 82,
+    "quiz": "ما أخطر نتائج الاستسلام للمؤسسات وأجهزة التسويق الاستهلاكية كما تراها النظرية النقدية؟",
+    "options": [
+      "أن الناس يستسلمون للأوضاع ويقاومون أي محاولة ثورية لتغييرها متصورين أن التغيير ضد مصالحهم",
+      "أن الناس يتوقفون عن شراء المنتجات الاستهلاكية فوراً",
+      "أن الطبقة العمالية تستولي على أجهزة الدولة بسهولة ويسر",
+      "أن المؤسسات الرأسمالية تفلس وتغلق أبوابها تلقائياً"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 83,
+    "quiz": "تختلف 'النظرية النقدية' عن 'النظرية التقليدية' في كون النظرية النقدية ذات طابع:",
+    "options": [
+      "ثوري يطالب بتغيير المجتمع وبنية التفكير والحاجات من أساسه",
+      "محافظ يقر الواقع القائم ويسعى للتعايش معه",
+      "وصفي إحصائي يكتفي بجمع البيانات دون تقييم",
+      "تأملي ميتافيزيقي بعيد عن قضايا المجتمع"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 84,
+    "quiz": "أي من كتب هربرت ماركوز يُعبر بوضوح شديد عن الروح النقدية الجذرية والمطالبة بالتحرر؟",
+    "options": [
+      "محاولة عن التحرر (An Essay on Liberation)",
+      "العقد الاجتماعي",
+      "رأس المال",
+      "مبادئ علم الاجتماع"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 85,
+    "quiz": "من أبرز صياغات (يورجن هابرماس) النقدية قوله بأن المعرفة ليست مجردة، بل تتوجه بـ:",
+    "options": [
+      "مصالح معرفية موجهة (Knowledge-constitutive interests)",
+      "الفطرة والتلقائية دون أي دافع",
+      "الأوامر الإلهية المباشرة فقط",
+      "المصادفات التاريخية غير المنتظمة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 86,
+    "quiz": "ما المصلحة المعرفية الموجهة لـ 'العلوم التجريبية والتحليلية' عند هابرماس؟",
+    "options": [
+      "مصلحة معرفية تقنية (إحكام السيطرة والنجاح في الفعل)",
+      "مصلحة علمية تفهمية قائمة على التفاهم والتأويل",
+      "مصلحة تحررية تهدف إلى الخلاص والبلوغ للرشد",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 87,
+    "quiz": "تناظر العلوم التاريخية والتفسيرية (الهيرمينوطيقية) عند هابرماس مصلحة معرفية تضمن:",
+    "options": [
+      "التفاهم القائم على العمل بين الذوات المشتركة",
+      "التحكم الآلي والتقني في الطبيعة",
+      "تطوير أسلحة ومعدات صناعية جديدة",
+      "إلغاء اللغة والتواصل الإنساني"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 88,
+    "quiz": "ما المصلحة التي تتجه إليها علوم الفعل والسلوك المنهجية (كعِلم الاجتماع والاقتصاد) حسب هابرماس؟",
+    "options": [
+      "تحرير الإنسان من ألوان القهر وتمكينه من الخلاص والتأمل الذاتي المستقل",
+      "زيادة القمع والسيطرة البيروقراطية على الأفراد",
+      "تحويل الإنسان إلى مجرد سلع تجارية قابلة للبيع",
+      "استبعاد القرارات الأخلاقية والسياسية نهائياً"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 89,
+    "quiz": "ما الانتقاد الرئيسي الذي وُجّه لتصور هابرماس حول أنماط المعرفة والمصالح؟",
+    "options": [
+      "غموض ومعاني المقولات (هل هي تجريبية أم متعالية؟ وهل تحدد تكوين المعرفة أم تبررها فقط؟)",
+      "أنه يرفض استخدام اللغة في العلوم الاجتماعية",
+      "أنه يطالب بإلغاء العلوم التجريبية والفيزياء",
+      "أنه اعتمد كلياً على النظريات الوظيفية البنائية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 90,
+    "quiz": "اتفق مفكرو الماركسية الهيجلية والماركسية البنيوية والنظرية النقدية على نقد مشترك موجه لـ:",
+    "options": [
+      "الحتمية الاقتصادية الفجة والوضعية السطحية",
+      "مبدأ الجدلية في المنهج الماركسي",
+      "فكرة أولوية التغير الاجتماعي",
+      "وجود علاقات بين البناء والوعي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 91,
+    "quiz": "يُعتبر مفهوم 'تشيؤ الإنسان' خيطاً رابطاً استلهمته مدرسة فرانكفورت وجورج لوكاش بشكل مباشر من كتابات:",
+    "options": [
+      "كارل ماركس (مفهوم صنمية السلعة والمخطوطات)",
+      "أوجست كونت (قانون الحالات الثلاث)",
+      "هربرت سبنسر (التطور البيولوجي)",
+      "دافيد ريكاردو (الميزة النسبية)"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 92,
+    "quiz": "يتفق كل من (جرامشي) و(التوسير) و(بوردو) في إعطاء دور خطير ومحوري لمؤسسة اجتماعية في إعادة إنتاج الأيديولوجيا، وهي:",
+    "options": [
+      "المؤسسة التعليمية والتعليم السائد",
+      "المؤسسة الرياضية والنوادي",
+      "المؤسسة الجغرافية والمناخية",
+      "المؤسسات البدائية الكلاسيكية"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 93,
+    "quiz": "تختلف النظرية الاجتماعية ما بعد الحديثة عن الاتجاهات الماركسية الجديدة في أن ما بعد الحداثة:",
+    "options": [
+      "ترفض السرديات الكبرى والتفسيرات الشاملة تماماً وتعتبرها غير ممكّنة",
+      "تطالب بإنشاء نظرية شاملة واحدة تفسر العالم كلياً",
+      "تعتمد كلياً على الحتمية الاقتصادية والمادية المباشرة",
+      "تؤكد على إمكانية الوصول لحقيقة موضوعية مطلقة عبر البحث الميداني"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 94,
+    "quiz": "في أطروحة بيير بوردو، أستاذ الجامعة الذي يملك رأس مال ثقافي عالياً قد يدخل في تعارض وصراع مع:",
+    "options": [
+      "الصناعيين ومالكي رأس المال الاقتصادي الكبير",
+      "الطلاب في المراحل الابتدائية فقط",
+      "جميع الباحثين في العلوم الطبيعية",
+      "المتعلمين في الكتاتيب القديمة"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 95,
+    "quiz": "ما المفهوم الماركسي الجديد الذي أُسقط على العولمة والنظام العالمي الجديد لفرض نموذج ثقافي موحد؟",
+    "options": [
+      "فرض النموذج الثقافي وإعادة إنتاج الواقع لتعزيز سيطرة القوة المتحكمة (ألان تورين وبوردو)",
+      "التضامن العضوي البنائي",
+      "الفعل العقلاني الخالص",
+      "العقد الاجتماعي الإرادي"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 96,
+    "quiz": "يرى مفكرو النظرية النقدية أن 'جدل التنوير' أدى في النهاية إلى:",
+    "options": [
+      "تحول التنوير والعقل إلى أدوات سيطرة وقمع وتقنيات تحكم بدلاً من تحرير الإنسان",
+      "التحرير المطلق والكامل للحرية الإنسانية من كل القيود",
+      "القضاء التام على الحروب والتسلط الإداري",
+      "انتهاء دور العلم والتقنية في المجتمع"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 97,
+    "quiz": "أي مما يلي يُعد خياراً صحيحاً بشأن العلاقة بين الهابيتوس والمجال ورأس المال عند بوردو؟",
+    "options": [
+      "الممارسة الاجتماعية تحقق في مجالات محددة بناءً على حجم وتوليفة رؤوس الأموال وانعكاس الهابيتوس المكتسب",
+      "لا توجد أي علاقة أو ارتباط بين الهابيتوس والمجال الاجتماعي",
+      "الهابيتوس يلغي وجود رأس المال الاقتصادي كلياً",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 98,
+    "quiz": "يؤكد كتاب 'جدل التنوير' لـ (أدورنو وهوركهايمر) على أن شركات الإنتاج ووكالات الإعلام تعمل على:",
+    "options": [
+      "تقنين وتوحيد أنماط السلوك وإيهام الفرد بأن النمط المقنن هو الوحيد المعقول",
+      "تشجيع التباين الفردي المطلق والاستقلالية الفكرية التامة",
+      "القضاء على صناعة الثقافة والترفيه السلعي",
+      "نشر الفلسفة الهيجلية والماركسية الثورية مجاناً"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 99,
+    "quiz": "يقصد مفكرو ما بعد الحداثة بمفهوم 'العلم كحوار' أن العلم وعلم الاجتماع هما:",
+    "options": [
+      "حوار متحرك بين العلماء يتيح اقتباس الأفكار لخلق نظريات تركيبية دون ادعاء حقيقة مطلقة",
+      "مجموعة من القوانين الصارمة الثابتة التي لا تقبل التعديل",
+      "فرض آراء الفيلسوف الأكبر على باقي أفراد المجتمع بالقوة",
+      "عملية رياضية مغلقة تعتمد على الحاسوب فقط"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 100,
+    "quiz": "في ختام التقييم النظري لمدارس علم الاجتماع المعاصرة، يتضح أن الهدف الأساسي لتطوير هذه النظريات هو:",
+    "options": [
+      "محاولة فهم تعقيدات المجتمع الحديث وما بعد الحديث وتجاوز الحتميات والأحكام التبسيطية",
+      "إلغاء علم الاجتماع واستبداله بالعلوم الطبيعية",
+      "إثبات أن المجتمعات البشرية غير قابلة للدراسة بأي شكل",
+      "كل ما سبق خاطئ"
+    ],
+    "correct": 0
+  }
+]
+
+
+            // رقم الواتساب
+            const WHATSAPP_NUMBER = '963985780023';
+            
+            // مفتاح Local Storage
+            const STORAGE_KEY = 'quizProgress=mdars';
+
+            // حالة التطبيق
+            let currentIndex = 0;
+            const totalQuestions = questionsData.length;
+            const visitedQuestions = new Set();
+            let isMapVisible = false;
+            let isExamMode = false;
+            let userAnswers = new Array(totalQuestions).fill(null);
+
+            // عناصر DOM
+            const quizArea = document.getElementById('quizArea');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const doubtBtn = document.getElementById('doubtBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const counterDisplay = document.getElementById('counterDisplay');
+            const questionsMapGrid = document.getElementById('questionsMapGrid');
+            const progressText = document.getElementById('progressText');
+            const questionsMap = document.getElementById('questionsMap');
+            const toggleMapBtn = document.getElementById('toggleMapBtn');
+            const closeMapBtn = document.getElementById('closeMapBtn');
+            const examModeBtn = document.getElementById('examModeBtn');
+            const pageTitle = document.getElementById('pageTitle');
+            const alertMessage = document.getElementById('alertMessage');
+            const resetProgressBtn = document.getElementById('resetProgressBtn');
+
+            const modalOverlay = document.getElementById('doubtModal');
+            const cancelDoubt = document.getElementById('cancelDoubt');
+            const submitDoubt = document.getElementById('submitDoubt');
+            const studentNameInput = document.getElementById('studentName');
+            const correctAnswerSelect = document.getElementById('correctAnswerSelect');
+            const doubtReasonInput = document.getElementById('doubtReason');
+
+            const resultsModal = document.getElementById('resultsModal');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const scoreLabel = document.getElementById('scoreLabel');
+            const answersList = document.getElementById('answersList');
+            const showAnswersBtn = document.getElementById('showAnswersBtn');
+            const retryBtn = document.getElementById('retryBtn');
+            const closeResultsBtn = document.getElementById('closeResultsBtn');
+
+            // دوال حفظ واسترجاع التقدم
+            function saveProgress() {
+                const progressData = {
+                    currentIndex: currentIndex,
+                    isExamMode: isExamMode,
+                    userAnswers: userAnswers,
+                    visitedQuestions: Array.from(visitedQuestions),
+                    timestamp: new Date().getTime()
+                };
+                
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
+                } catch (e) {
+                    console.log('تعذر حفظ التقدم:', e);
+                }
+            }
+
+            function loadProgress() {
+                try {
+                    const savedData = localStorage.getItem(STORAGE_KEY);
+                    if (savedData) {
+                        const progressData = JSON.parse(savedData);
+                        
+                        // استرجاع الحالة
+                        currentIndex = progressData.currentIndex || 0;
+                        isExamMode = progressData.isExamMode || false;
+                        userAnswers = progressData.userAnswers || new Array(totalQuestions).fill(null);
+                        
+                        // استرجاع الأسئلة التي تمت زيارتها
+                        visitedQuestions.clear();
+                        if (progressData.visitedQuestions) {
+                            progressData.visitedQuestions.forEach(q => visitedQuestions.add(q));
+                        }
+                        
+                        return true;
+                    }
+                } catch (e) {
+                    console.log('تعذر استرجاع التقدم:', e);
+                }
+                return false;
+            }
+
+            function clearProgress() {
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                } catch (e) {
+                    console.log('تعذر مسح التقدم:', e);
+                }
+            }
+
+            // دالة إظهار رسالة التنبيه
+            function showAlert(message, type = 'error') {
+                alertMessage.innerHTML = `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${message}`;
+                alertMessage.className = 'alert-message show' + (type === 'success' ? ' success' : '');
+                setTimeout(() => {
+                    alertMessage.classList.remove('show');
+                }, 3000);
+            }
+
+            // دالة فحص إذا كانت جميع الأسئلة قد تمت الإجابة عليها
+            function areAllQuestionsAnswered() {
+                return userAnswers.every(answer => answer !== null);
+            }
+
+            // دالة تبديل وضع الاختبار
+            function toggleExamMode() {
+                isExamMode = !isExamMode;
+                
+                if (isExamMode) {
+                    pageTitle.textContent = 'اختبار';
+                    examModeBtn.innerHTML = '<i class="fas fa-times"></i> إيقاف وضع الاختبار';
+                    examModeBtn.classList.add('active');
+                    doubtBtn.style.display = 'none';
+                } else {
+                    pageTitle.textContent = 'حل اختبار';
+                    examModeBtn.innerHTML = '<i class="fas fa-pen"></i> وضع الاختبار';
+                    examModeBtn.classList.remove('active');
+                    doubtBtn.style.display = 'inline-flex';
+                    // إعادة تعيين الإجابات عند الخروج من وضع الاختبار
+                    userAnswers.fill(null);
+                }
+                
+                renderQuestion(currentIndex);
+                saveProgress(); // حفظ التقدم
+            }
+
+            // دالة إنهاء الاختبار وحساب النتائج
+            function finishExam() {
+                // التحقق من إجابة جميع الأسئلة
+                if (!areAllQuestionsAnswered()) {
+                    showAlert('يرجى الإجابة على جميع الأسئلة أولاً!');
+                    return;
+                }
+                
+                let correctCount = 0;
+                const results = [];
+                
+                questionsData.forEach((q, index) => {
+                    const userAnswer = userAnswers[index];
+                    const isCorrect = userAnswer !== null && userAnswer === q.correct;
+                    if (isCorrect) correctCount++;
+                    results.push({
+                        questionId: q.id,
+                        questionText: q.quiz,
+                        userAnswer: userAnswer,
+                        correctAnswer: q.correct,
+                        options: q.options,
+                        isCorrect: isCorrect,
+                        note: q.note || ''
+                    });
+                });
+                
+                const percentage = Math.round((correctCount / totalQuestions) * 100);
+                
+                // عرض النتائج
+                scoreDisplay.textContent = percentage + '%';
+                scoreLabel.textContent = correctCount + ' من ' + totalQuestions + ' إجابات صحيحة';
+                
+                // تخزين النتائج لعرضها لاحقاً
+                window.examResults = results;
+                answersList.style.display = 'none';
+                showAnswersBtn.style.display = 'inline-flex';
+                
+                resultsModal.classList.add('active');
+                
+                // مسح التقدم بعد إكمال الاختبار
+                clearProgress();
+            }
+
+            // دالة عرض الإجابات في نافذة النتائج
+            function showAnswers() {
+                if (!window.examResults) return;
+                
+                let answersHtml = '';
+                window.examResults.forEach((result, index) => {
+                    const optionLetters = ['أ', 'ب', 'ج', 'د'];
+                    const userAnswerText = result.userAnswer !== null ? 
+                        optionLetters[result.userAnswer] + ' - ' + result.options[result.userAnswer] : 
+                        'لم تتم الإجابة';
+                    const correctAnswerText = optionLetters[result.correctAnswer] + ' - ' + result.options[result.correctAnswer];
+                    
+                    const answerClass = result.isCorrect ? 'correct-answer' : 'wrong-answer';
+                    const statusIcon = result.isCorrect ? 
+                        '<i class="fas fa-check-circle" style="color: #4caf50;"></i>' : 
+                        '<i class="fas fa-times-circle" style="color: #e74c3c;"></i>';
+                    
+                    answersHtml += `
+                        <div class="answer-item ${answerClass}">
+                            <div style="flex: 1;">
+                                <strong>سؤال ${result.questionId}:</strong> ${result.questionText}
+                                <br>
+                                <span style="font-size: 0.85rem;">
+                                    إجابتك: ${userAnswerText}
+                                    <br>
+                                    الإجابة الصحيحة: ${correctAnswerText}
+                                    ${result.note ? '<br><strong>لماذا هذا الحل؟</strong> ' + result.note : ''}
+                                </span>
+                            </div>
+                            <div style="margin-right: 1rem;">
+                                ${statusIcon}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                answersList.innerHTML = answersHtml;
+                answersList.style.display = 'block';
+                showAnswersBtn.style.display = 'none';
+            }
+
+            // دالة إعادة الاختبار
+            function retryExam() {
+                userAnswers.fill(null);
+                currentIndex = 0;
+                visitedQuestions.clear();
+                visitedQuestions.add(0);
+                resultsModal.classList.remove('active');
+                answersList.style.display = 'none';
+                showAnswersBtn.style.display = 'inline-flex';
+                renderQuestion(currentIndex);
+                renderQuestionsMap();
+                updateProgress();
+                saveProgress(); // حفظ التقدم
+            }
+
+            // دالة إعادة تعيين التقدم
+            function resetProgress() {
+                if (confirm('هل أنت متأكد من إعادة تعيين كل التقدم؟')) {
+                    clearProgress();
+                    userAnswers.fill(null);
+                    currentIndex = 0;
+                    visitedQuestions.clear();
+                    visitedQuestions.add(0);
+                    if (isExamMode) {
+                        toggleExamMode(); // الخروج من وضع الاختبار
+                    }
+                    renderQuestion(currentIndex);
+                    renderQuestionsMap();
+                    updateProgress();
+                    showAlert('تم إعادة تعيين التقدم بنجاح', 'success');
+                }
+            }
+
+            // دالة عرض السؤال
+            function renderQuestion(index) {
+                if (index < 0 || index >= totalQuestions) return;
+                const q = questionsData[index];
+                const correctIdx = q.correct;
+                const optionLetters = ['أ', 'ب', 'ج', 'د'];
+                
+                visitedQuestions.add(index);
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, i) => {
+                    let className = 'option-item';
+                    
+                    if (!isExamMode) {
+                        // وضع العرض: إظهار الإجابة الصحيحة
+                        if (i === correctIdx) {
+                            className += ' correct-option';
+                        }
+                    } else {
+                        // وضع الاختبار: إظهار اختيار المستخدم
+                        if (userAnswers[index] !== null && i === userAnswers[index]) {
+                            className += ' correct-option';
+                        }
+                    }
+                    
+                    const letter = optionLetters[i] || String.fromCharCode(65+i);
+                    
+                    if (isExamMode) {
+                        // في وضع الاختبار: الخيارات قابلة للنقر
+                        optionsHtml += `
+                            <div class="${className}" onclick="window.selectExamAnswer(${i})" style="cursor: pointer;">
+                                <span class="option-letter">${letter}</span>
+                                <span>${opt}</span>
+                                ${userAnswers[index] === i ? '<i class="fas fa-check-circle" style="color:#b8731a; margin-right:auto; font-size:1.2rem;"></i>' : ''}
+                            </div>
+                        `;
+                    } else {
+                        // في وضع العرض: الخيارات غير قابلة للنقر
+                        optionsHtml += `
+                            <div class="${className}">
+                                <span class="option-letter">${letter}</span>
+                                <span>${opt}</span>
+                                ${i === correctIdx ? '<i class="fas fa-check-circle" style="color:#b8731a; margin-right:auto; font-size:1.2rem;"></i>' : ''}
+                            </div>
+                        `;
+                    }
+                });
+                
+                // إظهار الملاحظة فقط في وضع العرض
+                const noteHtml = (!isExamMode && q.note && q.note.trim() !== '') ? `
+                    <div class="solution-note">
+                        <div>
+                            <p><strong><i class="fas fa-lightbulb"></i> لماذا هذا الحل؟</strong><br>${q.note}</p>
+                        </div>
+                    </div>
+                ` : '';
+                
+                // إظهار الإجابة الصحيحة فقط في وضع العرض
+                const correctAnswerHtml = !isExamMode ? `
+                    <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; color:#7f6e60;">
+                        <span><i class="fas fa-hashtag"></i> سؤال رقم ${q.id}</span>
+                        <span><i class="fas fa-check-double"></i> الإجابة الصحيحة: ${optionLetters[correctIdx]}</span>
+                    </div>
+                ` : `
+                    <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; color:#7f6e60;">
+                        <span><i class="fas fa-hashtag"></i> سؤال رقم ${q.id}</span>
+                        <span><i class="fas fa-pen"></i> اختر الإجابة الصحيحة</span>
+                    </div>
+                `;
+                
+                const fullHtml = `
+                    <div class="question-text">${q.quiz}</div>
+                    <div class="options-grid">${optionsHtml}</div>
+                    ${noteHtml}
+                    ${correctAnswerHtml}
+                `;
+                quizArea.innerHTML = fullHtml;
+                updateCounter();
+                renderQuestionsMap();
+                updateProgress();
+                
+                // تحديث حالة أزرار التنقل في وضع الاختبار
+                if (isExamMode) {
+                    nextBtn.disabled = userAnswers[index] === null;
+                    nextBtn.textContent = index === totalQuestions - 1 ? 'إنهاء الاختبار' : 'التالي';
+                } else {
+                    nextBtn.disabled = false;
+                    nextBtn.textContent = 'التالي';
+                }
+                
+                // تحديث عنوان الصفحة
+                if (isExamMode) {
+                    pageTitle.textContent = 'اختبار';
+                    examModeBtn.innerHTML = '<i class="fas fa-times"></i> إيقاف وضع الاختبار';
+                    examModeBtn.classList.add('active');
+                    doubtBtn.style.display = 'none';
+                } else {
+                    pageTitle.textContent = 'حل اختبار';
+                    examModeBtn.innerHTML = '<i class="fas fa-pen"></i> وضع الاختبار';
+                    examModeBtn.classList.remove('active');
+                    doubtBtn.style.display = 'inline-flex';
+                }
+            }
+
+            // دالة اختيار الإجابة في وضع الاختبار
+            window.selectExamAnswer = function(optionIndex) {
+                if (!isExamMode) return;
+                userAnswers[currentIndex] = optionIndex;
+                renderQuestion(currentIndex);
+                saveProgress(); // حفظ التقدم
+                
+                // التحقق إذا كانت جميع الأسئلة قد تمت الإجابة عليها
+                if (areAllQuestionsAnswered()) {
+                    // تأخير بسيط ثم عرض النتائج تلقائياً
+                    setTimeout(() => {
+                        finishExam();
+                    }, 500);
+                }
+            };
+
+            // دالة تحديث العداد
+            function updateCounter() {
+                counterDisplay.innerHTML = `<i class="fas fa-question-circle"></i> سؤال ${currentIndex + 1} من ${totalQuestions}`;
+            }
+
+            // دالة تحديث التقدم
+            function updateProgress() {
+                const visitedCount = visitedQuestions.size;
+                progressText.textContent = `تمت الزيارة: ${visitedCount} من ${totalQuestions}`;
+            }
+
+            // رسم خريطة الأسئلة
+            function renderQuestionsMap() {
+                let mapHtml = '';
+                questionsData.forEach((q, index) => {
+                    const isActive = index === currentIndex;
+                    const isVisited = visitedQuestions.has(index);
+                    const isAnswered = userAnswers[index] !== null;
+                    let btnClass = 'map-question-btn';
+                    if (isActive) btnClass += ' active';
+                    else if (isAnswered) btnClass += ' answered';
+                    else if (isVisited) btnClass += ' answered';
+                    
+                    mapHtml += `
+                        <button class="${btnClass}" onclick="window.goToQuestion(${index})" title="السؤال ${q.id}">
+                            ${q.id}
+                        </button>
+                    `;
+                });
+                questionsMapGrid.innerHTML = mapHtml;
+            }
+
+            // الانتقال لسؤال محدد
+            window.goToQuestion = function(index) {
+                if (index >= 0 && index < totalQuestions) {
+                    // في وضع الاختبار، التحقق من الإجابة على السؤال الحالي
+                    if (isExamMode && userAnswers[currentIndex] === null && index !== currentIndex) {
+                        showAlert('يرجى الإجابة على السؤال الحالي أولاً!');
+                        return;
+                    }
+                    
+                    currentIndex = index;
+                    renderQuestion(currentIndex);
+                    saveProgress(); // حفظ التقدم
+                    window.scrollTo({
+                        top: 0, behavior: 'smooth'
+                    });
+                    hideMap();
+                }
+            };
+
+            // إظهار الخريطة
+            function showMap() {
+                questionsMap.classList.add('visible');
+                isMapVisible = true;
+                toggleMapBtn.innerHTML = '<i class="fas fa-times"></i> إخفاء خريطة الأسئلة';
+            }
+
+            // إخفاء الخريطة
+            function hideMap() {
+                questionsMap.classList.remove('visible');
+                isMapVisible = false;
+                toggleMapBtn.innerHTML = '<i class="fas fa-map"></i> إظهار خريطة الأسئلة';
+            }
+
+            // تبديل حالة الخريطة
+            function toggleMap() {
+                if (isMapVisible) {
+                    hideMap();
+                } else {
+                    showMap();
+                }
+            }
+
+            // التنقل
+            function goPrev() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion(currentIndex);
+                    saveProgress(); // حفظ التقدم
+                }
+            }
+
+            function goNext() {
+                if (currentIndex < totalQuestions - 1) {
+                    // في وضع الاختبار، التحقق من الإجابة على السؤال الحالي
+                    if (isExamMode && userAnswers[currentIndex] === null) {
+                        showAlert('يرجى الإجابة على السؤال الحالي أولاً!');
+                        return;
+                    }
+                    currentIndex++;
+                    renderQuestion(currentIndex);
+                    saveProgress(); // حفظ التقدم
+                } else if (currentIndex === totalQuestions - 1 && isExamMode) {
+                    // إذا كان في السؤال الأخير في وضع الاختبار
+                    if (userAnswers[currentIndex] === null) {
+                        showAlert('يرجى الإجابة على السؤال الحالي أولاً!');
+                        return;
+                    }
+                    // التحقق من إجابة جميع الأسئلة
+                    if (areAllQuestionsAnswered()) {
+                        finishExam();
+                    } else {
+                        showAlert('يرجى الإجابة على جميع الأسئلة أولاً!');
+                    }
+                }
+            }
+
+            // فتح وإغلاق المودال
+            function openModal() {
+                if (isExamMode) return; // لا يمكن فتح نافذة الشك في وضع الاختبار
+                const currentQ = questionsData[currentIndex];
+                correctAnswerSelect.value = currentQ.correct.toString();
+                studentNameInput.value = '';
+                doubtReasonInput.value = '';
+                modalOverlay.classList.add('active');
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('active');
+            }
+
+            // الحصول على رابط السؤال الحالي
+            function getQuestionUrl(questionId) {
+                const baseUrl = window.location.href.split('?')[0];
+                return `${baseUrl}?question=${questionId}`;
+            }
+
+            // مشاركة السؤال
+            function shareQuestion() {
+                const currentQ = questionsData[currentIndex];
+                const questionUrl = getQuestionUrl(currentQ.id);
+                const shareText = `ساعدني في حل هذا السؤال:\n\n${currentQ.quiz}\n\n${questionUrl}`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'ساعدني في حل هذا السؤال',
+                        text: shareText,
+                    }).catch(err => {
+                        console.log('Error sharing:', err);
+                    });
+                } else {
+                    const encodedText = encodeURIComponent(shareText);
+                    const whatsappUrl = `https://wa.me/?text=${encodedText}`;
+                    window.open(whatsappUrl, '_blank');
+                }
+            }
+
+            // إرسال الشك عبر واتساب
+            function handleSubmitDoubt() {
+                const name = studentNameInput.value.trim();
+                const correctAnswer = correctAnswerSelect.value;
+                const reason = doubtReasonInput.value.trim();
+                
+                if (!name) {
+                    alert('⚠️ يرجى إدخال اسمك للمشاركة في التصحيح');
+                    return;
+                }
+                if (!correctAnswer) {
+                    alert('⚠️ يرجى تحديد الإجابة الصحيحة من وجهة نظرك');
+                    return;
+                }
+                if (!reason) {
+                    alert('⚠️ يرجى كتابة سبب الاعتراض');
+                    return;
+                }
+                
+                const currentQuestion = questionsData[currentIndex];
+                const optionLetters = ['أ', 'ب', 'ج', 'د'];
+                const selectedCorrectText = currentQuestion.options[parseInt(correctAnswer)];
+                const questionUrl = getQuestionUrl(currentQuestion.id);
+                
+                const message = 
+                    `📢 *تقرير مراجعة حل*\n\n` +
+                    `👤 *الاسم:* ${name}\n` +
+                    `📄 *السؤال رقم:* ${currentQuestion.id}\n` +
+                    `❓ *نص السؤال:* ${currentQuestion.quiz}\n` +
+                    `✅ *الإجابة الصحيحة المقترحة:* ${optionLetters[parseInt(correctAnswer)]} - ${selectedCorrectText}\n` +
+                    `💬 *سبب الاعتراض:* ${reason}\n\n` +
+                    `🔗 *رابط السؤال:* ${questionUrl}`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+                
+                window.open(whatsappUrl, '_blank');
+                closeModal();
+                alert('✓ تم فتح واتساب لإرسال التصحيح. إذا لم يفتح تلقائياً، تحقق من اتصالك بالإنترنت.');
+                
+                console.log('رسالة واتساب:', message);
+            }
+
+            // قراءة الـ query parameter عند تحميل الصفحة
+            function loadQuestionFromUrl() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const questionParam = urlParams.get('question');
+                
+                if (questionParam) {
+                    const questionId = parseInt(questionParam);
+                    const questionIndex = questionsData.findIndex(q => q.id === questionId);
+                    
+                    if (questionIndex !== -1) {
+                        currentIndex = questionIndex;
+                        renderQuestion(currentIndex);
+                        
+                        const baseUrl = window.location.href.split('?')[0];
+                        window.history.replaceState({}, document.title, baseUrl);
+                        
+                        setTimeout(() => {
+                            alert(`✓ تم فتح السؤال رقم ${questionId} من الرابط المشترك`);
+                        }, 300);
+                    }
+                }
+            }
+
+            // ربط الأحداث
+            prevBtn.addEventListener('click', goPrev);
+            nextBtn.addEventListener('click', goNext);
+            doubtBtn.addEventListener('click', openModal);
+            shareBtn.addEventListener('click', shareQuestion);
+            cancelDoubt.addEventListener('click', closeModal);
+            submitDoubt.addEventListener('click', handleSubmitDoubt);
+            toggleMapBtn.addEventListener('click', toggleMap);
+            closeMapBtn.addEventListener('click', hideMap);
+            examModeBtn.addEventListener('click', toggleExamMode);
+            showAnswersBtn.addEventListener('click', showAnswers);
+            retryBtn.addEventListener('click', retryExam);
+            closeResultsBtn.addEventListener('click', () => {
+                resultsModal.classList.remove('active');
+            });
+            resetProgressBtn.addEventListener('click', resetProgress);
+            
+            // حفظ التقدم عند إغلاق الصفحة
+            window.addEventListener('beforeunload', saveProgress);
+            
+            // إغلاق المودال عند النقر خارج المحتوى
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+            
+            resultsModal.addEventListener('click', function(e) {
+                if (e.target === resultsModal) {
+                    resultsModal.classList.remove('active');
+                }
+            });
+            
+            // التهيئة
+            const hasSavedProgress = loadProgress();
+            
+            if (hasSavedProgress && isExamMode) {
+                // إذا كان هناك تقدم محفوظ في وضع الاختبار
+                renderQuestion(currentIndex);
+                showAlert('تم استرجاع تقدمك السابق', 'success');
+            } else {
+                renderQuestion(currentIndex);
+            }
+            
+            loadQuestionFromUrl();
+            
+            // حفظ التقدم الأولي
+            saveProgress();
+        })();
+    </script>
+</body>
+</html>
